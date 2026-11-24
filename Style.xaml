@@ -20,4 +20,13 @@
         <Setter Property="Margin" Value="5"></Setter>
         <Setter Property="FontFamily" Value="Arial"></Setter>
     </Style>
+
+    <Style TargetType="Button">
+
+        <Setter Property="Margin" Value="5"></Setter>
+        <Setter Property="FontFamily" Value="Arial"></Setter>
+        <Setter Property="Background" Value="{StaticResource AcsendClr}"></Setter>
+    </Style>
+
+
 </ResourceDictionary>

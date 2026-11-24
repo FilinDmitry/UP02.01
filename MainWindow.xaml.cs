@@ -28,6 +28,8 @@ namespace UP02._01
 
         private void ExitBtn_Click(object sender, RoutedEventArgs e)
         {
+            UserInfo.isAuth = false;
+            UserInfo.curUser = null;
             MainFrame.NavigationService.Navigate(new AuthPage());
         }
 
@@ -44,9 +46,11 @@ namespace UP02._01
             }
             if (currentPage != null)
             {
+                FIO.Text = "";
                 if (UserInfo.curUser != null)
                     FIO.Text = UserInfo.curUser.FIO;
-                string pageName = currentPage.GetType().Name;
+               
+                    string pageName = currentPage.GetType().Name;
                 Title = currentPage.Title;
             }
 

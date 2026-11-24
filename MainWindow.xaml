@@ -16,7 +16,7 @@
             <RowDefinition Height="AUTO"></RowDefinition>
         </Grid.RowDefinitions>
         <StackPanel Name="NavPan" Visibility="Hidden" Orientation="Horizontal">
-            <Button x:Name="ExitBtn" Content="На главную" HorizontalAlignment="Left" Click="ExitBtn_Click"/>
+            <Button x:Name="ExitBtn" Content="Выйти" HorizontalAlignment="Left" Click="ExitBtn_Click"/>
             <Button x:Name="BackBtn" Content="Назад" HorizontalAlignment="Left" Click="BackBtn_Click"/>
         </StackPanel>
         <TextBlock HorizontalAlignment="Right" x:Name="FIO"></TextBlock>

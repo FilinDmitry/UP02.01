@@ -20,10 +20,12 @@ namespace UP02._01
     /// </summary>
     public partial class ProductPage : Page
     {
+        List<Tovar> ProdLst = new List<Tovar>();
         public ProductPage()
         {
             InitializeComponent();
-            MainLV.ItemsSource = Core.context.Tovar.ToList();
+            ProdLst = Core.context.Tovar.ToList();
+            MainLV.ItemsSource = ProdLst;
 
         }
 
@@ -39,7 +41,63 @@ namespace UP02._01
 
         private void Filter()
         {
+            List<Tovar> filter = ProdLst;
+            string s = TB_Search.Text.ToLower();
+            filter = filter.Where(f => f.info.ToLower().Contains(s) || f.Manufacturer.Manufacturer1.ToLower().Contains(s) || f.Postavshik.Name.ToLower().Contains(s)).ToList();
+            switch (CB_Filter.SelectedIndex)
+            {
+                case 1:
+                    filter = filter.Where(f => f.Discount < 12).ToList();
+                    break;
+                case 2:
+                    filter = filter.Where(f => f.Discount >= 12 && f.Discount <19).ToList();
+                    break;
+                    
+                case 3:
+                    filter = filter.Where(f => f.Discount >= 19).ToList();
+                    break;
 
+            }
+            switch (CB_Sort.SelectedIndex)
+            {
+                case 1:
+                    filter = filter.OrderBy(f => f.newPrice).ToList();
+                    break;
+                case 2:
+                    filter = filter.OrderByDescending(f => f.NumsAtSklad).ToList();
+                    break;
+
+                case 3:
+                    filter = filter.OrderBy(f => f.NumsAtSklad).ToList();
+                    break;
+                case 4:
+                    filter = filter.OrderByDescending(f => f.Discount).ToList();
+                    break;
+                case 5:
+                    filter = filter.OrderBy(f => f.Discount).ToList();
+                    break;
+
+                case 0:
+                    filter = filter.OrderByDescending(f => f.newPrice).ToList();
+                    break;
+            }
+            MainLV.ItemsSource = null;
+            MainLV.ItemsSource = filter;
+        }
+
+        private void Button_Click(object sender, RoutedEventArgs e)
+        {
+            NavigationService.Navigate(new EditProductPage(null));
+        }
+
+        private void Button_ClickLB(object sender, RoutedEventArgs e)
+        {
+            Button button = (Button)sender;
+            Tovar tovar = button.DataContext as Tovar;
+            if (tovar != null)
+            {
+                NavigationService.Navigate(new EditProductPage(tovar));
+            }
         }
     }
 }

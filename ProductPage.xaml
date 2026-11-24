@@ -13,14 +13,16 @@
             <RowDefinition Height="AUTO"></RowDefinition>
             <RowDefinition></RowDefinition>
         </Grid.RowDefinitions>
-        <StackPanel Orientation="Horizontal">
+        <StackPanel Background="{StaticResource SecondClr}" Orientation="Horizontal">
             <TextBlock Text="Поиск"></TextBlock>
             <TextBox Width="300" TextChanged="TextBox_TextChanged" x:Name="TB_Search"></TextBox>
             <ComboBox MinWidth="200" SelectionChanged="ComboBox_SelectionChanged" x:Name="CB_Sort">
-                <ComboBoxItem Content="количество на складе (убыв)"></ComboBoxItem>
-                <ComboBoxItem Content="количество на складе (возраст)"></ComboBoxItem>
                 <ComboBoxItem Content="цене (убыв)"></ComboBoxItem>
                 <ComboBoxItem Content="цене (возраст)"></ComboBoxItem>
+                
+                <ComboBoxItem Content="количество на складе (убыв)"></ComboBoxItem>
+                <ComboBoxItem Content="количество на складе (возраст)"></ComboBoxItem>
+                
                 <ComboBoxItem Content="действующей скидке (убыв)"></ComboBoxItem>
                 <ComboBoxItem Content="действующей скидке (возраст)"></ComboBoxItem>
             </ComboBox>
@@ -30,11 +32,29 @@
                 <ComboBoxItem Content="12-18,99%"></ComboBoxItem>
                 <ComboBoxItem Content="19% +"></ComboBoxItem>
             </ComboBox>
+            <Button Click="Button_Click" Content="Добавить товар">
+                <Button.Style>
+                    <Style TargetType="Button">
+                        <Setter Property="FontFamily" Value="Arial"></Setter>
+                        <Setter Property="Background" Value="{StaticResource AcsendClr}"></Setter>
+                        <Setter Property="Visibility" Value="Collapsed"></Setter>
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding Source={x:Static local:UserInfo.curUser}, Path=Role}" Value="1">
+                                <Setter Property="Visibility" Value="Visible"></Setter>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Button.Style>
+            </Button>
         </StackPanel>
         <ListBox Grid.Row="1" ScrollViewer.HorizontalScrollBarVisibility="Disabled" Name="MainLV" d:ItemsSource="{d:SampleData ItemCount=5}" HorizontalContentAlignment="Stretch">
             <ListBox.ItemTemplate>
                 <DataTemplate>
                     <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition></RowDefinition>
+                            <RowDefinition Height="AUTO"></RowDefinition>
+                        </Grid.RowDefinitions>
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="AUTO"></ColumnDefinition>
                             <ColumnDefinition Width="*"></ColumnDefinition>
@@ -47,7 +67,7 @@
                                     <DataTrigger Binding="{Binding isLargeDiscount}" Value="True">
                                         <Setter Property="Background" Value="#483D8B"></Setter>
                                     </DataTrigger>
-                                    <DataTrigger Binding="{Binding isAvaliable}">
+                                    <DataTrigger Binding="{Binding isAvaliable}" Value="False">
                                         <Setter Property="Background" Value="Gray"></Setter>
                                     </DataTrigger>
                                 </Style.Triggers>
@@ -55,7 +75,20 @@
                             </Style>
                         </Grid.Style>
 
-
+                        <Button Click="Button_ClickLB" Grid.Row="1" Grid.ColumnSpan="3" Content="Редактировать">
+                            <Button.Style>
+                                <Style TargetType="Button">
+                                    <Setter Property="FontFamily" Value="Arial"></Setter>
+                                    <Setter Property="Background" Value="{StaticResource AcsendClr}"></Setter>
+                                    <Setter Property="Visibility" Value="Collapsed"></Setter>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding Source={x:Static local:UserInfo.curUser}, Path=Role}" Value="1">
+                                            <Setter Property="Visibility" Value="Visible"></Setter>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Button.Style>
+                        </Button>
                         <Image Source="{Binding ImageConverter}" Width="250" Height="150" Stretch="Uniform"></Image>
                         <StackPanel Grid.Column="1">
                         <TextBlock FontWeight="Bold" Grid.Row="0" Grid.Column="1" Text="{Binding info}" TextTrimming="CharacterEllipsis"></TextBlock>
