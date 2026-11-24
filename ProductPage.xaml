@@ -9,7 +9,29 @@
       Title="ProductPage">
 
     <Grid>
-        <ListBox ScrollViewer.HorizontalScrollBarVisibility="Disabled" Name="MainLV" d:ItemsSource="{d:SampleData ItemCount=5}" HorizontalContentAlignment="Stretch">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="AUTO"></RowDefinition>
+            <RowDefinition></RowDefinition>
+        </Grid.RowDefinitions>
+        <StackPanel Orientation="Horizontal">
+            <TextBlock Text="Поиск"></TextBlock>
+            <TextBox Width="300" TextChanged="TextBox_TextChanged" x:Name="TB_Search"></TextBox>
+            <ComboBox MinWidth="200" SelectionChanged="ComboBox_SelectionChanged" x:Name="CB_Sort">
+                <ComboBoxItem Content="количество на складе (убыв)"></ComboBoxItem>
+                <ComboBoxItem Content="количество на складе (возраст)"></ComboBoxItem>
+                <ComboBoxItem Content="цене (убыв)"></ComboBoxItem>
+                <ComboBoxItem Content="цене (возраст)"></ComboBoxItem>
+                <ComboBoxItem Content="действующей скидке (убыв)"></ComboBoxItem>
+                <ComboBoxItem Content="действующей скидке (возраст)"></ComboBoxItem>
+            </ComboBox>
+            <ComboBox MinWidth="100" SelectionChanged="ComboBox_SelectionChanged" x:Name="CB_Filter">
+                <ComboBoxItem Content="Все диапазоны"></ComboBoxItem>
+                <ComboBoxItem Content="0-11,99%"></ComboBoxItem>
+                <ComboBoxItem Content="12-18,99%"></ComboBoxItem>
+                <ComboBoxItem Content="19% +"></ComboBoxItem>
+            </ComboBox>
+        </StackPanel>
+        <ListBox Grid.Row="1" ScrollViewer.HorizontalScrollBarVisibility="Disabled" Name="MainLV" d:ItemsSource="{d:SampleData ItemCount=5}" HorizontalContentAlignment="Stretch">
             <ListBox.ItemTemplate>
                 <DataTemplate>
                     <Grid>

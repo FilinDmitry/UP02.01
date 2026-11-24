@@ -34,14 +34,28 @@ namespace UP02._01
         private void MainFrame_Navigated(object sender, NavigationEventArgs e)
         {
             Page currentPage = MainFrame.Content as Page;
+            if (currentPage.GetType() != typeof(AuthPage))
+            {
+                NavPan.Visibility = Visibility.Visible;
+            }
+            else
+            {
+                NavPan.Visibility = Visibility.Hidden;
+            }
             if (currentPage != null)
             {
                 if (UserInfo.curUser != null)
-                FIO.Text = UserInfo.curUser.FIO;
+                    FIO.Text = UserInfo.curUser.FIO;
                 string pageName = currentPage.GetType().Name;
                 Title = currentPage.Title;
             }
 
+        }
+
+        private void BackBtn_Click(object sender, RoutedEventArgs e)
+        {
+            if (MainFrame.NavigationService.CanGoBack)
+            MainFrame.NavigationService.GoBack();
         }
     }
 }

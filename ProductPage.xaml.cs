@@ -26,5 +26,20 @@ namespace UP02._01
             MainLV.ItemsSource = Core.context.Tovar.ToList();
 
         }
+
+        private void ComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            Filter();
+        }
+
+        private void TextBox_TextChanged(object sender, TextChangedEventArgs e)
+        {
+            Filter();
+        }
+
+        private void Filter()
+        {
+
+        }
     }
 }
