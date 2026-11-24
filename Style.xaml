@@ -1,0 +1,13 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Color x:Key="Second">#6A5ACD</Color>
+    <Color x:Key="Main">#FFFFFF</Color>
+    <Color x:Key="Acsend">#4B0082</Color>
+    <SolidColorBrush Color="{StaticResource Second}" x:Key="SecondClr"></SolidColorBrush>
+    <SolidColorBrush Color="{StaticResource Acsend}" x:Key="AcsendClr"></SolidColorBrush>
+    <Style TargetType="TextBlock">
+        
+        <Setter Property="Margin" Value="5"></Setter>
+        <Setter Property="FontFamily" Value="Arial"></Setter>
+    </Style>
+</ResourceDictionary>

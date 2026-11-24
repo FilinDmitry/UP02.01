@@ -5,8 +5,26 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:UP02._01"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
-    <Grid>
+        Title="MainWindow" Height="450" Width="800"
+        Icon="/images/icon.jpg"
         
+        >
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="AUTO"></RowDefinition>
+            <RowDefinition Height="*"></RowDefinition>
+            <RowDefinition Height="AUTO"></RowDefinition>
+        </Grid.RowDefinitions>
+        <Button x:Name="ExitBtn" Content="На главную" HorizontalAlignment="Left" Click="ExitBtn_Click">
+            <Button.Style>
+                <Style>
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding isAuth}" Value="True"></DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </Button.Style>
+        </Button>
+        <TextBlock HorizontalAlignment="Right" x:Name="FIO"></TextBlock>
+        <Frame NavigationUIVisibility="Hidden" Navigated="MainFrame_Navigated" x:Name="MainFrame" Source="AuthPage.xaml" Grid.Row="1"></Frame>
     </Grid>
 </Window>

@@ -20,9 +20,28 @@ namespace UP02._01
     /// </summary>
     public partial class MainWindow : Window
     {
+        public bool isAuth { get; set; } = false;
         public MainWindow()
         {
             InitializeComponent();
+        }
+
+        private void ExitBtn_Click(object sender, RoutedEventArgs e)
+        {
+            MainFrame.NavigationService.Navigate(new AuthPage());
+        }
+
+        private void MainFrame_Navigated(object sender, NavigationEventArgs e)
+        {
+            Page currentPage = MainFrame.Content as Page;
+            if (currentPage != null)
+            {
+                if (UserInfo.curUser != null)
+                FIO.Text = UserInfo.curUser.FIO;
+                string pageName = currentPage.GetType().Name;
+                Title = currentPage.Title;
+            }
+
         }
     }
 }
