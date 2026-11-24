@@ -14,6 +14,19 @@
             <RowDefinition></RowDefinition>
         </Grid.RowDefinitions>
         <StackPanel Background="{StaticResource SecondClr}" Orientation="Horizontal">
+            <StackPanel.Style>
+                <Style TargetType="StackPanel">
+                    <Setter Property="Visibility" Value="Collapsed"></Setter>
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding Source={x:Static local:UserInfo.curUser}, Path=Role}" Value="1">
+                            <Setter Property="Visibility" Value="Visible"></Setter>
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding Source={x:Static local:UserInfo.curUser}, Path=Role}" Value="2">
+                            <Setter Property="Visibility" Value="Visible"></Setter>
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </StackPanel.Style>
             <TextBlock Text="Поиск"></TextBlock>
             <TextBox Width="300" TextChanged="TextBox_TextChanged" x:Name="TB_Search"></TextBox>
             <ComboBox MinWidth="200" SelectionChanged="ComboBox_SelectionChanged" x:Name="CB_Sort">
