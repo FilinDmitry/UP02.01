@@ -9,6 +9,47 @@
       Title="EditProductPage">
 
     <Grid>
-        
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition></ColumnDefinition>
+            <ColumnDefinition></ColumnDefinition>
+            <ColumnDefinition></ColumnDefinition>
+            <ColumnDefinition></ColumnDefinition>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition></RowDefinition>
+            <RowDefinition></RowDefinition>
+            <RowDefinition></RowDefinition>
+            <RowDefinition></RowDefinition>
+            <RowDefinition></RowDefinition>
+            <RowDefinition></RowDefinition>
+            <RowDefinition></RowDefinition>
+            <RowDefinition></RowDefinition>
+            <RowDefinition></RowDefinition>
+            <RowDefinition></RowDefinition>
+        </Grid.RowDefinitions>
+        <Image Grid.RowSpan="5" Source="{Binding ImageConverter}"></Image>
+        <TextBox Name="ID" Grid.Row="0" Grid.Column="2" Text="{Binding ID}" IsEnabled="False"></TextBox>
+        <ComboBox Name="Cat" Grid.Row="2" Grid.Column="2" SelectedItem="{Binding TovarCategory}" DisplayMemberPath="Category"></ComboBox>
+        <TextBox Name="Name" Grid.Row="1" Grid.Column="2" Text="{Binding Name}"></TextBox>
+        <TextBox Name="Desc" Grid.Row="3" Grid.Column="2" Text="{Binding Description}"></TextBox>
+        <ComboBox Name="Sup" Grid.Row="4" Grid.Column="2" SelectedItem="{Binding Postavshik}" DisplayMemberPath="Name"></ComboBox>
+        <ComboBox Name="Man" Grid.Row="5" Grid.Column="2" SelectedItem="{Binding Manufacturer}" DisplayMemberPath="Manufacturer1"></ComboBox>
+        <TextBox Name="Price"  Grid.Row="6" Grid.Column="2"></TextBox>
+        <TextBox Name="Unit" Grid.Row="7" Grid.Column="2" Text="{Binding measurementIn}"></TextBox>
+        <TextBox Name="Amount"  Grid.Row="8" Grid.Column="2" Text="{Binding NumsAtSklad}"></TextBox>
+        <TextBox Name="Disc"  Grid.Row="9" Grid.Column="2" Text="{Binding Discount}"></TextBox>
+        <Button Grid.Row="6" Content="Сменить изображение" Click="Button_Click"></Button>
+        <TextBlock Name="TBlockID" Grid.Column="1" Grid.Row="0" Text="ID"></TextBlock>
+        <TextBlock Grid.Column="1" Grid.Row="1" Text="Название"></TextBlock>
+        <TextBlock Grid.Column="1" Grid.Row="2" Text="Категория"></TextBlock>
+        <TextBlock Grid.Column="1" Grid.Row="3" Text="Описание"></TextBlock>
+        <TextBlock Grid.Column="1" Grid.Row="4" Text="Поставщик"></TextBlock>
+        <TextBlock Grid.Column="1" Grid.Row="5" Text="Производитель"></TextBlock>
+        <TextBlock Grid.Column="1" Grid.Row="6" Text="Цена"></TextBlock>
+        <TextBlock Grid.Column="1" Grid.Row="7" Text="Ед. измирения"></TextBlock>
+        <TextBlock Grid.Column="1" Grid.Row="8" Text="Количество на складе"></TextBlock>
+        <TextBlock Grid.Column="1" Grid.Row="9" Text="Скидка"></TextBlock>
+        <Button x:Name="Del" Grid.Column="3" Grid.Row="7" Content="Удалить" Click="Del_Click"></Button>
+        <Button Grid.Column="3" Grid.Row="9" Content="Сохранить" Click="Button_Click_1"></Button>
     </Grid>
 </Page>

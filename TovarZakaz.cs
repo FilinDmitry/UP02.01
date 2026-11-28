@@ -19,7 +19,7 @@ namespace UP02._01
         public int ID_Tovar { get; set; }
         public int Count { get; set; }
     
-        public virtual Tovar Tovar { get; set; }
         public virtual Zakaz Zakaz { get; set; }
+        public virtual Tovar Tovar { get; set; }
     }
 }

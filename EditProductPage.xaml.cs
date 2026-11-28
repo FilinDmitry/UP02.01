@@ -11,7 +11,7 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
-using System.Windows.Shapes;
+using System.IO;
 
 namespace UP02._01
 {
@@ -23,8 +23,102 @@ namespace UP02._01
         Tovar prod = null;
         public EditProductPage(Tovar prod)
         {
-            this.prod = prod;
+
+            
             InitializeComponent();
+            MessageBox.Show(Environment.CurrentDirectory);
+            this.prod = prod;
+            if (prod == null)
+            {
+                this.prod = new Tovar();
+                TBlockID.Visibility = Visibility.Hidden;
+                ID.Visibility = Visibility.Hidden;
+                Del.Visibility = Visibility.Hidden;
+            }
+            
+            Cat.ItemsSource = Core.context.TovarCategory.ToList();
+            Man.ItemsSource = Core.context.Manufacturer.ToList();
+            Sup.ItemsSource = Core.context.Postavshik.ToList();
+            DataContext = this.prod;
+            
+            Price.Text = this.prod.Price.ToString("F2");
+
+        }
+
+        private void Button_Click(object sender, RoutedEventArgs e)
+        {
+            var dlg = new Microsoft.Win32.OpenFileDialog()
+            {
+                Multiselect = false,
+                Filter = "Файлы изображения|*.png;*.jpg"
+            };
+            if (dlg.ShowDialog() == true)
+            {
+                string name = dlg.FileName;
+                string folder = Path.Combine(AppDomain.CurrentDomain.BaseDirectory + "\\images", Path.GetFileName(name));
+                File.Copy(dlg.FileName, folder, true);
+                if (prod != null)
+                {
+                    prod.Photo = Path.GetFileName(name);
+                }
+            }
+            
+        }
+
+        private void Button_Click_1(object sender, RoutedEventArgs e)
+        {
+            double price; int disc = 0, amount = 0;
+            if (!double.TryParse(Price.Text, out price) || !int.TryParse(Disc.Text, out disc) || !int.TryParse(Amount.Text, out amount))
+            {
+                MessageBox.Show("Введите корректные числовые данные");
+                return;
+            }
+            if (price <= 0 || disc < 0 || amount < 0)
+            {
+                MessageBox.Show("Скидка, цена и количество не могут быть меньше 0");
+                return;
+            }
+            if (disc >= 100)
+            {
+                MessageBox.Show("Скидка, не должна быть больше 100");
+                return;
+            }
+
+            try
+            {
+                prod.Name = Name.Text;
+                prod.CategoryID = ((TovarCategory)Cat.SelectedItem).ID;
+                prod.ManufacturerID = ((Manufacturer)Man.SelectedItem).ID;
+                prod.PostavhikID = ((Postavshik)Sup.SelectedItem).ID;
+                prod.Description = Desc.Text;
+                prod.Price = price;
+                prod.NumsAtSklad = amount;
+                prod.Discount = disc;
+                prod.measurementIn = Unit.Text;
+                if (prod.ID == 0)
+                {
+                    Core.context.Tovar.Add(prod);
+                }
+                Core.context.SaveChanges();
+                MessageBox.Show("успешно сохранено");
+                NavigationService.Navigate(new ProductPage());
+            }
+            
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.ToString());
+            }
+        }
+
+        private void Del_Click(object sender, RoutedEventArgs e)
+        {
+            int ID = prod.ID;
+            if (null != Core.context.TovarZakaz.FirstOrDefault(i => i.ID_Tovar == ID))
+            {
+                MessageBox.Show("Товар присуствует в заказе удалитьб его нельзя");
+                return;
+            }
+            Core.context.Tovar.Remove(prod);
         }
     }
 }

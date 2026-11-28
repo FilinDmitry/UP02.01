@@ -34,7 +34,7 @@ namespace UP02._01
         public virtual DbSet<TovarCategory> TovarCategory { get; set; }
         public virtual DbSet<TovarZakaz> TovarZakaz { get; set; }
         public virtual DbSet<User> User { get; set; }
-        public virtual DbSet<Tovar> Tovar { get; set; }
         public virtual DbSet<Zakaz> Zakaz { get; set; }
+        public virtual DbSet<Tovar> Tovar { get; set; }
     }
 }

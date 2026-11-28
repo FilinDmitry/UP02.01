@@ -55,7 +55,7 @@
             <PropertyRef Name="ID" />
           </Key>
           <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
-          <Property Name="Article" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="Article" Type="nvarchar" MaxLength="255" />
           <Property Name="Name" Type="nvarchar" MaxLength="255" Nullable="false" />
           <Property Name="measurementIn" Type="nvarchar" MaxLength="255" Nullable="false" />
           <Property Name="Price" Type="float" Nullable="false" />
@@ -335,8 +335,8 @@
           <Property Name="ID_zakaz" Type="Int32" Nullable="false" />
           <Property Name="ID_Tovar" Type="Int32" Nullable="false" />
           <Property Name="Count" Type="Int32" Nullable="false" />
-          <NavigationProperty Name="Tovar" Relationship="DemoBicycleModel.FK_TovarZakaz_Tovar" FromRole="TovarZakaz" ToRole="Tovar" />
           <NavigationProperty Name="Zakaz" Relationship="DemoBicycleModel.FK_TovarZakaz_Zakaz" FromRole="TovarZakaz" ToRole="Zakaz" />
+          <NavigationProperty Name="Tovar" Relationship="DemoBicycleModel.FK_TovarZakaz_Tovar" FromRole="TovarZakaz" ToRole="Tovar" />
         </EntityType>
         <EntityType Name="User">
           <Key>
@@ -376,16 +376,7 @@
             <End Role="Role" EntitySet="Role" />
             <End Role="User" EntitySet="User" />
           </AssociationSet>
-          <EntitySet Name="Tovar" EntityType="DemoBicycleModel.Tovar" />
           <EntitySet Name="Zakaz" EntityType="DemoBicycleModel.Zakaz" />
-          <AssociationSet Name="FK_Tovar_Manufacturer" Association="DemoBicycleModel.FK_Tovar_Manufacturer">
-            <End Role="Manufacturer" EntitySet="Manufacturer" />
-            <End Role="Tovar" EntitySet="Tovar" />
-          </AssociationSet>
-          <AssociationSet Name="FK_Tovar_Postavshik" Association="DemoBicycleModel.FK_Tovar_Postavshik">
-            <End Role="Postavshik" EntitySet="Postavshik" />
-            <End Role="Tovar" EntitySet="Tovar" />
-          </AssociationSet>
           <AssociationSet Name="FK_Zakaz_PunktVidachi" Association="DemoBicycleModel.FK_Zakaz_PunktVidachi">
             <End Role="PunktVidachi" EntitySet="PunktVidachi" />
             <End Role="Zakaz" EntitySet="Zakaz" />
@@ -393,14 +384,6 @@
           <AssociationSet Name="FK_Zakaz_Status" Association="DemoBicycleModel.FK_Zakaz_Status">
             <End Role="Status" EntitySet="Status" />
             <End Role="Zakaz" EntitySet="Zakaz" />
-          </AssociationSet>
-          <AssociationSet Name="FK_Tovar_TovarCategory" Association="DemoBicycleModel.FK_Tovar_TovarCategory">
-            <End Role="TovarCategory" EntitySet="TovarCategory" />
-            <End Role="Tovar" EntitySet="Tovar" />
-          </AssociationSet>
-          <AssociationSet Name="FK_TovarZakaz_Tovar" Association="DemoBicycleModel.FK_TovarZakaz_Tovar">
-            <End Role="Tovar" EntitySet="Tovar" />
-            <End Role="TovarZakaz" EntitySet="TovarZakaz" />
           </AssociationSet>
           <AssociationSet Name="FK_TovarZakaz_Zakaz" Association="DemoBicycleModel.FK_TovarZakaz_Zakaz">
             <End Role="Zakaz" EntitySet="Zakaz" />
@@ -410,29 +393,24 @@
             <End Role="User" EntitySet="User" />
             <End Role="Zakaz" EntitySet="Zakaz" />
           </AssociationSet>
+          <EntitySet Name="Tovar" EntityType="DemoBicycleModel.Tovar" />
+          <AssociationSet Name="FK_Tovar_Manufacturer" Association="DemoBicycleModel.FK_Tovar_Manufacturer">
+            <End Role="Manufacturer" EntitySet="Manufacturer" />
+            <End Role="Tovar" EntitySet="Tovar" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Tovar_Postavshik" Association="DemoBicycleModel.FK_Tovar_Postavshik">
+            <End Role="Postavshik" EntitySet="Postavshik" />
+            <End Role="Tovar" EntitySet="Tovar" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Tovar_TovarCategory" Association="DemoBicycleModel.FK_Tovar_TovarCategory">
+            <End Role="TovarCategory" EntitySet="TovarCategory" />
+            <End Role="Tovar" EntitySet="Tovar" />
+          </AssociationSet>
+          <AssociationSet Name="FK_TovarZakaz_Tovar" Association="DemoBicycleModel.FK_TovarZakaz_Tovar">
+            <End Role="Tovar" EntitySet="Tovar" />
+            <End Role="TovarZakaz" EntitySet="TovarZakaz" />
+          </AssociationSet>
           </EntityContainer>
-        <EntityType Name="Tovar">
-          <Key>
-            <PropertyRef Name="ID" />
-          </Key>
-          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="Article" Type="String" Nullable="false" MaxLength="255" FixedLength="false" Unicode="true" />
-          <Property Name="Name" Type="String" Nullable="false" MaxLength="255" FixedLength="false" Unicode="true" />
-          <Property Name="measurementIn" Type="String" Nullable="false" MaxLength="255" FixedLength="false" Unicode="true" />
-          <Property Name="Price" Type="Double" Nullable="false" />
-          <Property Name="PostavhikID" Type="Int32" Nullable="false" />
-          <Property Name="ManufacturerID" Type="Int32" Nullable="false" />
-          <Property Name="CategoryID" Type="Int32" Nullable="false" />
-          <Property Name="Discount" Type="Int32" Nullable="false" />
-          <Property Name="NumsAtSklad" Type="Int32" Nullable="false" />
-          <Property Name="Description" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
-          <Property Name="Photo" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
-          <Property Name="isDeleted" Type="Boolean" Nullable="false" />
-          <NavigationProperty Name="Manufacturer" Relationship="DemoBicycleModel.FK_Tovar_Manufacturer" FromRole="Tovar" ToRole="Manufacturer" />
-          <NavigationProperty Name="Postavshik" Relationship="DemoBicycleModel.FK_Tovar_Postavshik" FromRole="Tovar" ToRole="Postavshik" />
-          <NavigationProperty Name="TovarCategory" Relationship="DemoBicycleModel.FK_Tovar_TovarCategory" FromRole="Tovar" ToRole="TovarCategory" />
-          <NavigationProperty Name="TovarZakaz" Relationship="DemoBicycleModel.FK_TovarZakaz_Tovar" FromRole="Tovar" ToRole="TovarZakaz" />
-        </EntityType>
         <EntityType Name="Zakaz">
           <Key>
             <PropertyRef Name="ID" />
@@ -450,6 +428,76 @@
           <NavigationProperty Name="Status" Relationship="DemoBicycleModel.FK_Zakaz_Status" FromRole="Zakaz" ToRole="Status" />
           <NavigationProperty Name="TovarZakaz" Relationship="DemoBicycleModel.FK_TovarZakaz_Zakaz" FromRole="Zakaz" ToRole="TovarZakaz" />
           <NavigationProperty Name="User" Relationship="DemoBicycleModel.FK_Zakaz_User" FromRole="Zakaz" ToRole="User" />
+        </EntityType>
+        <Association Name="FK_Zakaz_PunktVidachi">
+          <End Type="DemoBicycleModel.PunktVidachi" Role="PunktVidachi" Multiplicity="1" />
+          <End Type="DemoBicycleModel.Zakaz" Role="Zakaz" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PunktVidachi">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Zakaz">
+              <PropertyRef Name="PunktVidachiID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Zakaz_Status">
+          <End Type="DemoBicycleModel.Status" Role="Status" Multiplicity="1" />
+          <End Type="DemoBicycleModel.Zakaz" Role="Zakaz" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Status">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Zakaz">
+              <PropertyRef Name="StatusId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_TovarZakaz_Zakaz">
+          <End Type="DemoBicycleModel.Zakaz" Role="Zakaz" Multiplicity="1" />
+          <End Type="DemoBicycleModel.TovarZakaz" Role="TovarZakaz" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Zakaz">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="TovarZakaz">
+              <PropertyRef Name="ID_zakaz" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Zakaz_User">
+          <End Type="DemoBicycleModel.User" Role="User" Multiplicity="1" />
+          <End Type="DemoBicycleModel.Zakaz" Role="Zakaz" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="User">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Zakaz">
+              <PropertyRef Name="ClientID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="Tovar">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Article" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="Name" Type="String" Nullable="false" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="measurementIn" Type="String" Nullable="false" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="Price" Type="Double" Nullable="false" />
+          <Property Name="PostavhikID" Type="Int32" Nullable="false" />
+          <Property Name="ManufacturerID" Type="Int32" Nullable="false" />
+          <Property Name="CategoryID" Type="Int32" Nullable="false" />
+          <Property Name="Discount" Type="Int32" Nullable="false" />
+          <Property Name="NumsAtSklad" Type="Int32" Nullable="false" />
+          <Property Name="Description" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="Photo" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="isDeleted" Type="Boolean" Nullable="false" />
+          <NavigationProperty Name="Manufacturer" Relationship="DemoBicycleModel.FK_Tovar_Manufacturer" FromRole="Tovar" ToRole="Manufacturer" />
+          <NavigationProperty Name="Postavshik" Relationship="DemoBicycleModel.FK_Tovar_Postavshik" FromRole="Tovar" ToRole="Postavshik" />
+          <NavigationProperty Name="TovarCategory" Relationship="DemoBicycleModel.FK_Tovar_TovarCategory" FromRole="Tovar" ToRole="TovarCategory" />
+          <NavigationProperty Name="TovarZakaz" Relationship="DemoBicycleModel.FK_TovarZakaz_Tovar" FromRole="Tovar" ToRole="TovarZakaz" />
         </EntityType>
         <Association Name="FK_Tovar_Manufacturer">
           <End Type="DemoBicycleModel.Manufacturer" Role="Manufacturer" Multiplicity="1" />
@@ -475,30 +523,6 @@
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK_Zakaz_PunktVidachi">
-          <End Type="DemoBicycleModel.PunktVidachi" Role="PunktVidachi" Multiplicity="1" />
-          <End Type="DemoBicycleModel.Zakaz" Role="Zakaz" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="PunktVidachi">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="Zakaz">
-              <PropertyRef Name="PunktVidachiID" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_Zakaz_Status">
-          <End Type="DemoBicycleModel.Status" Role="Status" Multiplicity="1" />
-          <End Type="DemoBicycleModel.Zakaz" Role="Zakaz" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="Status">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="Zakaz">
-              <PropertyRef Name="StatusId" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
         <Association Name="FK_Tovar_TovarCategory">
           <End Type="DemoBicycleModel.TovarCategory" Role="TovarCategory" Multiplicity="1" />
           <End Type="DemoBicycleModel.Tovar" Role="Tovar" Multiplicity="*" />
@@ -520,30 +544,6 @@
             </Principal>
             <Dependent Role="TovarZakaz">
               <PropertyRef Name="ID_Tovar" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_TovarZakaz_Zakaz">
-          <End Type="DemoBicycleModel.Zakaz" Role="Zakaz" Multiplicity="1" />
-          <End Type="DemoBicycleModel.TovarZakaz" Role="TovarZakaz" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="Zakaz">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="TovarZakaz">
-              <PropertyRef Name="ID_zakaz" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_Zakaz_User">
-          <End Type="DemoBicycleModel.User" Role="User" Multiplicity="1" />
-          <End Type="DemoBicycleModel.Zakaz" Role="Zakaz" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="User">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="Zakaz">
-              <PropertyRef Name="ClientID" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -633,6 +633,21 @@
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
+          <EntitySetMapping Name="Zakaz">
+            <EntityTypeMapping TypeName="DemoBicycleModel.Zakaz">
+              <MappingFragment StoreEntitySet="Zakaz">
+                <ScalarProperty Name="isDeleted" ColumnName="isDeleted" />
+                <ScalarProperty Name="Article" ColumnName="Article" />
+                <ScalarProperty Name="StatusId" ColumnName="StatusId" />
+                <ScalarProperty Name="KodForTaking" ColumnName="KodForTaking" />
+                <ScalarProperty Name="ClientID" ColumnName="ClientID" />
+                <ScalarProperty Name="PunktVidachiID" ColumnName="PunktVidachiID" />
+                <ScalarProperty Name="DeliveryDate" ColumnName="DeliveryDate" />
+                <ScalarProperty Name="ZakazDate" ColumnName="ZakazDate" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
           <EntitySetMapping Name="Tovar">
             <EntityTypeMapping TypeName="DemoBicycleModel.Tovar">
               <MappingFragment StoreEntitySet="Tovar">
@@ -648,21 +663,6 @@
                 <ScalarProperty Name="measurementIn" ColumnName="measurementIn" />
                 <ScalarProperty Name="Name" ColumnName="Name" />
                 <ScalarProperty Name="Article" ColumnName="Article" />
-                <ScalarProperty Name="ID" ColumnName="ID" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="Zakaz">
-            <EntityTypeMapping TypeName="DemoBicycleModel.Zakaz">
-              <MappingFragment StoreEntitySet="Zakaz">
-                <ScalarProperty Name="isDeleted" ColumnName="isDeleted" />
-                <ScalarProperty Name="Article" ColumnName="Article" />
-                <ScalarProperty Name="StatusId" ColumnName="StatusId" />
-                <ScalarProperty Name="KodForTaking" ColumnName="KodForTaking" />
-                <ScalarProperty Name="ClientID" ColumnName="ClientID" />
-                <ScalarProperty Name="PunktVidachiID" ColumnName="PunktVidachiID" />
-                <ScalarProperty Name="DeliveryDate" ColumnName="DeliveryDate" />
-                <ScalarProperty Name="ZakazDate" ColumnName="ZakazDate" />
                 <ScalarProperty Name="ID" ColumnName="ID" />
               </MappingFragment>
             </EntityTypeMapping>
