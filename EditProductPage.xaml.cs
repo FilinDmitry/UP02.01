@@ -120,6 +120,7 @@ namespace UP02._01
                 return;
             }
             Core.context.Tovar.Remove(prod);
+            NavigationService.Navigate(new ProductPage());
         }
     }
 }
