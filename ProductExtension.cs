@@ -3,12 +3,13 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Windows;
 
 namespace UP02._01
 {
     public partial class Tovar
     {
-        public string ImageConverter => (Photo != null) ? $"images/{this.Photo}" : "images/picture.png";
+        public string ImageConverter => (Photo != null) ? $"{Environment.CurrentDirectory}/images/{this.Photo}" : "images/picture.png";
 
         public bool isDiscount => Discount > 0;
         public bool isLargeDiscount => Discount > 15;

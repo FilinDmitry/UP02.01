@@ -26,7 +26,6 @@ namespace UP02._01
 
             
             InitializeComponent();
-            MessageBox.Show(Environment.CurrentDirectory);
             this.prod = prod;
             if (prod == null)
             {
@@ -55,11 +54,13 @@ namespace UP02._01
             if (dlg.ShowDialog() == true)
             {
                 string name = dlg.FileName;
-                string folder = Path.Combine(AppDomain.CurrentDomain.BaseDirectory + "\\images", Path.GetFileName(name));
+                string folder = Path.Combine(Environment.CurrentDirectory + "\\images", Path.GetFileName(name));
                 File.Copy(dlg.FileName, folder, true);
                 if (prod != null)
                 {
                     prod.Photo = Path.GetFileName(name);
+                    Core.context.SaveChanges();
+                    NavigationService.Navigate(new EditProductPage(prod));
                 }
             }
             
