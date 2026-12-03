@@ -13,10 +13,10 @@ namespace UP02._01
     using System.Data.Entity;
     using System.Data.Entity.Infrastructure;
     
-    public partial class DemoBicycleEntities1 : DbContext
+    public partial class DemoBicycleEntities : DbContext
     {
-        public DemoBicycleEntities1()
-            : base("name=DemoBicycleEntities1")
+        public DemoBicycleEntities()
+            : base("name=DemoBicycleEntities")
         {
         }
     
@@ -31,10 +31,10 @@ namespace UP02._01
         public virtual DbSet<Role> Role { get; set; }
         public virtual DbSet<Status> Status { get; set; }
         public virtual DbSet<sysdiagrams> sysdiagrams { get; set; }
+        public virtual DbSet<Tovar> Tovar { get; set; }
         public virtual DbSet<TovarCategory> TovarCategory { get; set; }
         public virtual DbSet<TovarZakaz> TovarZakaz { get; set; }
         public virtual DbSet<User> User { get; set; }
         public virtual DbSet<Zakaz> Zakaz { get; set; }
-        public virtual DbSet<Tovar> Tovar { get; set; }
     }
 }

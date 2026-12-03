@@ -65,10 +65,11 @@ namespace UP02._01
                 if (order.ID == 0)
                 {
                     Core.context.Zakaz.Add(order);
-                    Core.context.SaveChanges();
+                    
+                }
+                Core.context.SaveChanges();
                     MBHelper.ShowInfo("Сохранено");
                     NavigationService.Navigate(new OrderPage());
-                }
             }
             catch
             {

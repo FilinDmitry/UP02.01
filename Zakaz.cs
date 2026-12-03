@@ -24,11 +24,10 @@ namespace UP02._01
         public Nullable<System.DateTime> ZakazDate { get; set; }
         public Nullable<System.DateTime> DeliveryDate { get; set; }
         public int PunktVidachiID { get; set; }
-        public int ClientID { get; set; }
+        public Nullable<int> ClientID { get; set; }
         public string KodForTaking { get; set; }
         public int StatusId { get; set; }
         public string Article { get; set; }
-        public bool isDeleted { get; set; }
     
         public virtual PunktVidachi PunktVidachi { get; set; }
         public virtual Status Status { get; set; }

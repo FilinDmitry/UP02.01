@@ -32,7 +32,6 @@ namespace UP02._01
         public int NumsAtSklad { get; set; }
         public string Description { get; set; }
         public string Photo { get; set; }
-        public bool isDeleted { get; set; }
     
         public virtual Manufacturer Manufacturer { get; set; }
         public virtual Postavshik Postavshik { get; set; }

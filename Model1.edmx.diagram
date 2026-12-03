@@ -4,27 +4,27 @@
   <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
     <!-- Diagram content (shape and connector positions) -->
     <edmx:Diagrams>
-      <Diagram DiagramId="87056935b2a748e48baeddf672fca2c8" Name="Diagram1">
+      <Diagram DiagramId="fc77d8c42fa94132b48faf8d22e9a5fd" Name="Diagram1" ZoomLevel="55">
         <EntityTypeShape EntityType="DemoBicycleModel.Manufacturer" Width="1.5" PointX="3" PointY="10.5" IsExpanded="true" />
         <EntityTypeShape EntityType="DemoBicycleModel.Postavshik" Width="1.5" PointX="3" PointY="12.875" IsExpanded="true" />
         <EntityTypeShape EntityType="DemoBicycleModel.PunktVidachi" Width="1.5" PointX="3" PointY="5" IsExpanded="true" />
         <EntityTypeShape EntityType="DemoBicycleModel.Role" Width="1.5" PointX="0.75" PointY="1.875" IsExpanded="true" />
         <EntityTypeShape EntityType="DemoBicycleModel.Status" Width="1.5" PointX="3" PointY="7.375" IsExpanded="true" />
         <EntityTypeShape EntityType="DemoBicycleModel.sysdiagrams" Width="1.5" PointX="5.75" PointY="5.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="DemoBicycleModel.Tovar" Width="1.5" PointX="5.25" PointY="11.625" IsExpanded="true" />
         <EntityTypeShape EntityType="DemoBicycleModel.TovarCategory" Width="1.5" PointX="3" PointY="15.25" IsExpanded="true" />
         <EntityTypeShape EntityType="DemoBicycleModel.TovarZakaz" Width="1.5" PointX="7.5" PointY="1.625" IsExpanded="true" />
         <EntityTypeShape EntityType="DemoBicycleModel.User" Width="1.5" PointX="3" PointY="1.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="DemoBicycleModel.Zakaz" Width="1.5" PointX="5.25" PointY="1" IsExpanded="true" />
+        <AssociationConnector Association="DemoBicycleModel.FK_Tovar_Manufacturer" ManuallyRouted="false" />
+        <AssociationConnector Association="DemoBicycleModel.FK_Tovar_Postavshik" ManuallyRouted="false" />
+        <AssociationConnector Association="DemoBicycleModel.FK_Zakaz_PunktVidachi" ManuallyRouted="false" />
         <AssociationConnector Association="DemoBicycleModel.FK_User_Role" ManuallyRouted="false" />
-        <EntityTypeShape EntityType="DemoBicycleModel.Zakaz" Width="1.5" PointX="5.25" PointY="1.5" />
-        <AssociationConnector Association="DemoBicycleModel.FK_Zakaz_PunktVidachi" />
-        <AssociationConnector Association="DemoBicycleModel.FK_Zakaz_Status" />
-        <AssociationConnector Association="DemoBicycleModel.FK_TovarZakaz_Zakaz" />
-        <AssociationConnector Association="DemoBicycleModel.FK_Zakaz_User" />
-        <EntityTypeShape EntityType="DemoBicycleModel.Tovar" Width="1.5" PointX="5.25" PointY="11.5" />
-        <AssociationConnector Association="DemoBicycleModel.FK_Tovar_Manufacturer" />
-        <AssociationConnector Association="DemoBicycleModel.FK_Tovar_Postavshik" />
-        <AssociationConnector Association="DemoBicycleModel.FK_Tovar_TovarCategory" />
-        <AssociationConnector Association="DemoBicycleModel.FK_TovarZakaz_Tovar" />
+        <AssociationConnector Association="DemoBicycleModel.FK_Zakaz_Status" ManuallyRouted="false" />
+        <AssociationConnector Association="DemoBicycleModel.FK_Tovar_TovarCategory" ManuallyRouted="false" />
+        <AssociationConnector Association="DemoBicycleModel.FK_TovarZakaz_Tovar" ManuallyRouted="false" />
+        <AssociationConnector Association="DemoBicycleModel.FK_TovarZakaz_Zakaz" ManuallyRouted="false" />
+        <AssociationConnector Association="DemoBicycleModel.FK_Zakaz_User" ManuallyRouted="false" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>
