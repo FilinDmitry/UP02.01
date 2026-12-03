@@ -16,8 +16,13 @@
         </Grid.RowDefinitions>
         <StackPanel Name="NavPan" Visibility="Hidden" Orientation="Horizontal">
             <Button x:Name="ExitBtn" Content="Выйти" HorizontalAlignment="Left" Click="ExitBtn_Click"/>
-            <Button x:Name="BackBtn" Content="Назад" HorizontalAlignment="Left" Click="BackBtn_Click"/>
+            <Button x:Name="BackBtn" Content="Назад" HorizontalAlignment="Left" Click="BackBtn_Click">
+                
+            </Button>
         </StackPanel>
+        <Button Name="OrderBtn" Content="Заказы" HorizontalAlignment="Center" Click="OrderBtn_Click">
+           
+        </Button>
         <TextBlock HorizontalAlignment="Right" x:Name="FIO"></TextBlock>
         <Frame NavigationUIVisibility="Hidden" Navigated="MainFrame_Navigated" x:Name="MainFrame" Source="AuthPage.xaml" Grid.Row="1"></Frame>
     </Grid>

@@ -71,17 +71,17 @@ namespace UP02._01
             double price; int disc = 0, amount = 0;
             if (!double.TryParse(Price.Text, out price) || !int.TryParse(Disc.Text, out disc) || !int.TryParse(Amount.Text, out amount))
             {
-                MessageBox.Show("Введите корректные числовые данные");
+                MBHelper.ShowWarning("Введите корректные числовые данные");
                 return;
             }
             if (price <= 0 || disc < 0 || amount < 0)
             {
-                MessageBox.Show("Скидка, цена и количество не могут быть меньше 0");
+                MBHelper.ShowWarning("Скидка, цена и количество не могут быть меньше 0");
                 return;
             }
             if (disc >= 100)
             {
-                MessageBox.Show("Скидка, не должна быть больше 100");
+                MBHelper.ShowWarning("Скидка, не должна быть больше 100");
                 return;
             }
 
@@ -101,13 +101,13 @@ namespace UP02._01
                     Core.context.Tovar.Add(prod);
                 }
                 Core.context.SaveChanges();
-                MessageBox.Show("успешно сохранено");
+                MBHelper.ShowInfo("успешно сохранено");
                 NavigationService.Navigate(new ProductPage());
             }
             
             catch (Exception ex)
             {
-                MessageBox.Show(ex.ToString());
+                MBHelper.ShowError(ex.ToString());
             }
         }
 
@@ -116,11 +116,15 @@ namespace UP02._01
             int ID = prod.ID;
             if (null != Core.context.TovarZakaz.FirstOrDefault(i => i.ID_Tovar == ID))
             {
-                MessageBox.Show("Товар присуствует в заказе удалитьб его нельзя");
+                MBHelper.ShowWarning("Товар присуствует в заказе удалитьб его нельзя");
                 return;
             }
+            
             Core.context.Tovar.Remove(prod);
+            Core.context.SaveChanges();
+            MBHelper.ShowInfo("успешно удалено");
             NavigationService.Navigate(new ProductPage());
+
         }
     }
 }

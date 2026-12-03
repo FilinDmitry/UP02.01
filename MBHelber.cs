@@ -7,17 +7,17 @@ using System.Windows;
 
 namespace UP02._01
 {
-    public class MessageHelper
+    public class MBHelper
     {
-        public void ShowInfo(string message)
+        public static void ShowInfo(string message)
         {
             MessageBox.Show(message, "Информация", MessageBoxButton.OK, MessageBoxImage.Information);
         }
-        public void ShowError(string message)
+        static public void ShowError(string message)
         {
             MessageBox.Show(message, "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
         }
-        public void ShowWarning(string message)
+        static public void ShowWarning(string message)
         {
             MessageBox.Show(message, "Внимание", MessageBoxButton.OK, MessageBoxImage.Warning);
         }

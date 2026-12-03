@@ -36,6 +36,7 @@ namespace UP02._01
         private void MainFrame_Navigated(object sender, NavigationEventArgs e)
         {
             Page currentPage = MainFrame.Content as Page;
+            OrderBtn.Visibility = Visibility.Collapsed;
             if (currentPage.GetType() != typeof(AuthPage))
             {
                 NavPan.Visibility = Visibility.Visible;
@@ -48,9 +49,15 @@ namespace UP02._01
             {
                 FIO.Text = "";
                 if (UserInfo.curUser != null)
+                {
                     FIO.Text = UserInfo.curUser.FIO;
+                    if (UserInfo.curUser.Role == 1 || UserInfo.curUser.Role == 2)
+                    {
+                        OrderBtn.Visibility = Visibility.Visible;
+                    }
+                }
                
-                    string pageName = currentPage.GetType().Name;
+               
                 Title = currentPage.Title;
             }
 
@@ -60,6 +67,11 @@ namespace UP02._01
         {
             if (MainFrame.NavigationService.CanGoBack)
             MainFrame.NavigationService.GoBack();
+        }
+
+        private void OrderBtn_Click(object sender, RoutedEventArgs e)
+        {
+            MainFrame.NavigationService.Navigate(new OrderPage());
         }
     }
 }
