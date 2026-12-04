@@ -17,13 +17,13 @@ namespace UP02._01
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
         public Status()
         {
-            this.Zakaz = new HashSet<Zakaz>();
+            this.Order = new HashSet<Order>();
         }
     
         public int ID { get; set; }
-        public string Status1 { get; set; }
+        public string Name { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<Zakaz> Zakaz { get; set; }
+        public virtual ICollection<Order> Order { get; set; }
     }
 }

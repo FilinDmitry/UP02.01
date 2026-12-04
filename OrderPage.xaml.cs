@@ -23,13 +23,13 @@ namespace UP02._01
         public OrderPage()
         {
             InitializeComponent();
-            MainLV.ItemsSource = Core.context.Zakaz.ToList();
+            MainLV.ItemsSource = Core.context.Order.ToList();
         }
 
         private void Button_ClickLB(object sender, RoutedEventArgs e)
         {
             Button button = (Button)sender;
-            Zakaz tovar = button.DataContext as Zakaz;
+            Order tovar = button.DataContext as Order;
             if (tovar != null)
             {
                 NavigationService.Navigate(new EditOrderPage(tovar));

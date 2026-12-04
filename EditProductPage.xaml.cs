@@ -20,8 +20,8 @@ namespace UP02._01
     /// </summary>
     public partial class EditProductPage : Page
     {
-        Tovar prod = null;
-        public EditProductPage(Tovar prod)
+        Product prod = null;
+        public EditProductPage(Product prod)
         {
 
             
@@ -29,15 +29,15 @@ namespace UP02._01
             this.prod = prod;
             if (prod == null)
             {
-                this.prod = new Tovar();
+                this.prod = new Product();
                 TBlockID.Visibility = Visibility.Hidden;
                 ID.Visibility = Visibility.Hidden;
                 Del.Visibility = Visibility.Hidden;
             }
             
-            Cat.ItemsSource = Core.context.TovarCategory.ToList();
+            Cat.ItemsSource = Core.context.Category.ToList();
             Man.ItemsSource = Core.context.Manufacturer.ToList();
-            Sup.ItemsSource = Core.context.Postavshik.ToList();
+            Sup.ItemsSource = Core.context.Supplier.ToList();
             DataContext = this.prod;
             
             Price.Text = this.prod.Price.ToString("F2");
@@ -53,15 +53,30 @@ namespace UP02._01
             };
             if (dlg.ShowDialog() == true)
             {
-                string name = dlg.FileName;
-                string folder = Path.Combine(Environment.CurrentDirectory + "\\images", Path.GetFileName(name));
-                File.Copy(dlg.FileName, folder, true);
-                if (prod != null)
+                
                 {
-                    prod.Photo = Path.GetFileName(name);
-                    Core.context.SaveChanges();
-                    NavigationService.Navigate(new EditProductPage(prod));
+                    if (prod.ImageUrl != null)
+                    {
+                        try
+                        {
+                            File.Delete(Path.Combine(Environment.CurrentDirectory + "\\images", prod.ImageUrl));
+                        }
+                        catch
+                        { 
+                        
+                        }
+                    }
+                    string name = dlg.FileName;
+                    string folder = Path.Combine(Environment.CurrentDirectory + "\\images", Path.GetFileName(name));
+                    File.Copy(dlg.FileName, folder, true);
+                    if (prod != null)
+                    {
+                        prod.ImageUrl = Path.GetFileName(name);
+                        Core.context.SaveChanges();
+                        NavigationService.Navigate(new EditProductPage(prod));
+                    }
                 }
+                
             }
             
         }
@@ -88,17 +103,17 @@ namespace UP02._01
             try
             {
                 prod.Name = Name.Text;
-                prod.CategoryID = ((TovarCategory)Cat.SelectedItem).ID;
+                prod.CategoryID = ((Category)Cat.SelectedItem).ID;
                 prod.ManufacturerID = ((Manufacturer)Man.SelectedItem).ID;
-                prod.PostavhikID = ((Postavshik)Sup.SelectedItem).ID;
+                prod.Supplier = ((Supplier)Sup.SelectedItem).ID;
                 prod.Description = Desc.Text;
                 prod.Price = price;
-                prod.NumsAtSklad = amount;
+                prod.Amount = amount;
                 prod.Discount = disc;
-                prod.measurementIn = Unit.Text;
+                prod.Unit = Unit.Text;
                 if (prod.ID == 0)
                 {
-                    Core.context.Tovar.Add(prod);
+                    Core.context.Product.Add(prod);
                 }
                 Core.context.SaveChanges();
                 MBHelper.ShowInfo("успешно сохранено");
@@ -118,13 +133,13 @@ namespace UP02._01
                 return;
             }
             int ID = prod.ID;
-            if (null != Core.context.TovarZakaz.FirstOrDefault(i => i.ID_Tovar == ID))
+            if (null != Core.context.OrderProduct.FirstOrDefault(i => i.ProductID == ID))
             {
                 MBHelper.ShowWarning("Товар присуствует в заказе удалитьб его нельзя");
                 return;
             }
             
-            Core.context.Tovar.Remove(prod);
+            Core.context.Product.Remove(prod);
             Core.context.SaveChanges();
             MBHelper.ShowInfo("успешно удалено");
             NavigationService.Navigate(new ProductPage());

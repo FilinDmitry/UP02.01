@@ -20,7 +20,7 @@
                     <Setter Property="Background" Value="{StaticResource AcsendClr}"></Setter>
                     <Setter Property="Visibility" Value="Collapsed"></Setter>
                     <Style.Triggers>
-                        <DataTrigger Binding="{Binding Source={x:Static local:UserInfo.curUser}, Path=Role}" Value="1">
+                        <DataTrigger Binding="{Binding Source={x:Static local:UserInfo.curUser}, Path=RoleID}" Value="1">
                             <Setter Property="Visibility" Value="Visible"></Setter>
                         </DataTrigger>
                     </Style.Triggers>
@@ -61,7 +61,7 @@
                                     <Setter Property="Background" Value="{StaticResource AcsendClr}"></Setter>
                                     <Setter Property="Visibility" Value="Collapsed"></Setter>
                                     <Style.Triggers>
-                                        <DataTrigger Binding="{Binding Source={x:Static local:UserInfo.curUser}, Path=Role}" Value="1">
+                                        <DataTrigger Binding="{Binding Source={x:Static local:UserInfo.curUser}, Path=RoleID}" Value="1">
                                             <Setter Property="Visibility" Value="Visible"></Setter>
                                         </DataTrigger>
                                     </Style.Triggers>
@@ -71,9 +71,9 @@
                         <StackPanel Grid.Column="0">
                             <TextBlock FontWeight="Bold" Grid.Row="0" Grid.Column="1" Text="{Binding Article}" TextTrimming="CharacterEllipsis"></TextBlock>
 
-                            <TextBlock TextWrapping="Wrap" Text="{Binding Status.Status1}"></TextBlock>
-                            <TextBlock Text="{Binding PunktVidachi.Adress}"></TextBlock>
-                            <TextBlock Text="{Binding ZakazDate, StringFormat='d'}"></TextBlock>
+                            <TextBlock TextWrapping="Wrap" Text="{Binding Status.Name}"></TextBlock>
+                            <TextBlock Text="{Binding PickUpPoint.Adress}"></TextBlock>
+                            <TextBlock Text="{Binding OrderDate, StringFormat='d'}"></TextBlock>
                         </StackPanel>
                         <TextBlock FontSize="18" Grid.Column="2" HorizontalAlignment="Center" VerticalAlignment="Center" Text="{Binding DeliveryDate, StringFormat='d'}"></TextBlock>
                     </Grid>

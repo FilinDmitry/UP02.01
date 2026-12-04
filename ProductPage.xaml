@@ -18,10 +18,10 @@
                 <Style TargetType="StackPanel">
                     <Setter Property="Visibility" Value="Collapsed"></Setter>
                     <Style.Triggers>
-                        <DataTrigger Binding="{Binding Source={x:Static local:UserInfo.curUser}, Path=Role}" Value="1">
+                        <DataTrigger Binding="{Binding Source={x:Static local:UserInfo.curUser}, Path=RoleID}" Value="1">
                             <Setter Property="Visibility" Value="Visible"></Setter>
                         </DataTrigger>
-                        <DataTrigger Binding="{Binding Source={x:Static local:UserInfo.curUser}, Path=Role}" Value="2">
+                        <DataTrigger Binding="{Binding Source={x:Static local:UserInfo.curUser}, Path=RoleID}" Value="2">
                             <Setter Property="Visibility" Value="Visible"></Setter>
                         </DataTrigger>
                     </Style.Triggers>
@@ -52,7 +52,7 @@
                         <Setter Property="Background" Value="{StaticResource AcsendClr}"></Setter>
                         <Setter Property="Visibility" Value="Collapsed"></Setter>
                         <Style.Triggers>
-                            <DataTrigger Binding="{Binding Source={x:Static local:UserInfo.curUser}, Path=Role}" Value="1">
+                            <DataTrigger Binding="{Binding Source={x:Static local:UserInfo.curUser}, Path=RoleID}" Value="1">
                                 <Setter Property="Visibility" Value="Visible"></Setter>
                             </DataTrigger>
                         </Style.Triggers>
@@ -95,7 +95,7 @@
                                     <Setter Property="Background" Value="{StaticResource AcsendClr}"></Setter>
                                     <Setter Property="Visibility" Value="Collapsed"></Setter>
                                     <Style.Triggers>
-                                        <DataTrigger Binding="{Binding Source={x:Static local:UserInfo.curUser}, Path=Role}" Value="1">
+                                        <DataTrigger Binding="{Binding Source={x:Static local:UserInfo.curUser}, Path=RoleID}" Value="1">
                                             <Setter Property="Visibility" Value="Visible"></Setter>
                                         </DataTrigger>
                                     </Style.Triggers>
@@ -107,8 +107,8 @@
                         <TextBlock FontWeight="Bold" Grid.Row="0" Grid.Column="1" Text="{Binding info}" TextTrimming="CharacterEllipsis"></TextBlock>
                             
                             <TextBlock TextWrapping="Wrap" Text="{Binding Description, StringFormat='Описание товара: {0}'}"></TextBlock>
-                            <TextBlock Text="{Binding Manufacturer.Manufacturer1, StringFormat='Производитель: {0}'}"></TextBlock>
-                            <TextBlock Text="{Binding Postavshik.Name, StringFormat='Поставщик: {0}'}"></TextBlock>
+                            <TextBlock Text="{Binding Manufacturer.Name, StringFormat='Производитель: {0}'}"></TextBlock>
+                            <TextBlock Text="{Binding Supplier1.Supplier1, StringFormat='Поставщик: {0}'}"></TextBlock>
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Text="Цена: "></TextBlock>
                                 <TextBlock Margin="5" FontFamily="Arial" Foreground="Red" TextDecorations="Strikethrough" Text="{Binding Price, StringFormat={}{0:N2} }">
@@ -125,8 +125,8 @@
                                 </TextBlock>
                                 <TextBlock Text="{Binding newPrice, StringFormat={}{0:N2}}"></TextBlock>
                             </StackPanel>
-                            <TextBlock Text="{Binding measurementIn, StringFormat='Единица измрения: {0}'}"></TextBlock>
-                            <TextBlock Text="{Binding NumsAtSklad, StringFormat='Количество на складе: {0}'}"></TextBlock>
+                            <TextBlock Text="{Binding Unit, StringFormat='Единица измрения: {0}'}"></TextBlock>
+                            <TextBlock Text="{Binding Amount, StringFormat='Количество на складе: {0}'}"></TextBlock>
                         </StackPanel>
                         <TextBlock FontSize="18" Grid.Column="2" HorizontalAlignment="Center" VerticalAlignment="Center" Text="{Binding Discount, StringFormat=-{0}%}"></TextBlock>
                         </Grid>

@@ -12,31 +12,27 @@ namespace UP02._01
     using System;
     using System.Collections.Generic;
     
-    public partial class Tovar
+    public partial class Order
     {
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
-        public Tovar()
+        public Order()
         {
-            this.TovarZakaz = new HashSet<TovarZakaz>();
+            this.OrderProduct = new HashSet<OrderProduct>();
         }
     
         public int ID { get; set; }
+        public Nullable<System.DateTime> OrderDate { get; set; }
+        public Nullable<System.DateTime> DeliveryDate { get; set; }
+        public int IDPickUpPoint { get; set; }
+        public Nullable<int> ClientID { get; set; }
+        public string CodeForTaking { get; set; }
+        public int StatusID { get; set; }
         public string Article { get; set; }
-        public string Name { get; set; }
-        public string measurementIn { get; set; }
-        public double Price { get; set; }
-        public int PostavhikID { get; set; }
-        public int ManufacturerID { get; set; }
-        public int CategoryID { get; set; }
-        public int Discount { get; set; }
-        public int NumsAtSklad { get; set; }
-        public string Description { get; set; }
-        public string Photo { get; set; }
     
-        public virtual Manufacturer Manufacturer { get; set; }
-        public virtual Postavshik Postavshik { get; set; }
-        public virtual TovarCategory TovarCategory { get; set; }
+        public virtual PickUpPoint PickUpPoint { get; set; }
+        public virtual Status Status { get; set; }
+        public virtual User User { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<TovarZakaz> TovarZakaz { get; set; }
+        public virtual ICollection<OrderProduct> OrderProduct { get; set; }
     }
 }

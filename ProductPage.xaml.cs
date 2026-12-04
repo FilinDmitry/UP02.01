@@ -20,11 +20,11 @@ namespace UP02._01
     /// </summary>
     public partial class ProductPage : Page
     {
-        List<Tovar> ProdLst = new List<Tovar>();
+        List<Product> ProdLst = new List<Product>();
         public ProductPage()
         {
             InitializeComponent();
-            ProdLst = Core.context.Tovar.ToList();
+            ProdLst = Core.context.Product.ToList();
             MainLV.ItemsSource = ProdLst;
 
         }
@@ -41,9 +41,9 @@ namespace UP02._01
 
         private void Filter()
         {
-            List<Tovar> filter = ProdLst;
+            List<Product> filter = ProdLst;
             string s = TB_Search.Text.ToLower();
-            filter = filter.Where(f => f.info.ToLower().Contains(s) || f.Manufacturer.Manufacturer1.ToLower().Contains(s) || f.Postavshik.Name.ToLower().Contains(s)).ToList();
+            filter = filter.Where(f => f.info.ToLower().Contains(s) || f.Manufacturer.Name.ToLower().Contains(s) || f.Supplier1.Supplier1.ToLower().Contains(s)).ToList();
             switch (CB_Filter.SelectedIndex)
             {
                 case 1:
@@ -64,11 +64,11 @@ namespace UP02._01
                     filter = filter.OrderBy(f => f.newPrice).ToList();
                     break;
                 case 2:
-                    filter = filter.OrderByDescending(f => f.NumsAtSklad).ToList();
+                    filter = filter.OrderByDescending(f => f.Amount).ToList();
                     break;
 
                 case 3:
-                    filter = filter.OrderBy(f => f.NumsAtSklad).ToList();
+                    filter = filter.OrderBy(f => f.Amount).ToList();
                     break;
                 case 4:
                     filter = filter.OrderByDescending(f => f.Discount).ToList();
@@ -93,7 +93,7 @@ namespace UP02._01
         private void Button_ClickLB(object sender, RoutedEventArgs e)
         {
             Button button = (Button)sender;
-            Tovar tovar = button.DataContext as Tovar;
+            Product tovar = button.DataContext as Product;
             if (tovar != null)
             {
                 NavigationService.Navigate(new EditProductPage(tovar));

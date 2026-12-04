@@ -12,27 +12,18 @@ namespace UP02._01
     using System;
     using System.Collections.Generic;
     
-    public partial class Zakaz
+    public partial class Supplier
     {
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
-        public Zakaz()
+        public Supplier()
         {
-            this.TovarZakaz = new HashSet<TovarZakaz>();
+            this.Product = new HashSet<Product>();
         }
     
         public int ID { get; set; }
-        public Nullable<System.DateTime> ZakazDate { get; set; }
-        public Nullable<System.DateTime> DeliveryDate { get; set; }
-        public int PunktVidachiID { get; set; }
-        public Nullable<int> ClientID { get; set; }
-        public string KodForTaking { get; set; }
-        public int StatusId { get; set; }
-        public string Article { get; set; }
+        public string Supplier1 { get; set; }
     
-        public virtual PunktVidachi PunktVidachi { get; set; }
-        public virtual Status Status { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<TovarZakaz> TovarZakaz { get; set; }
-        public virtual User User { get; set; }
+        public virtual ICollection<Product> Product { get; set; }
     }
 }

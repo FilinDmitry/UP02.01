@@ -12,14 +12,18 @@ namespace UP02._01
     using System;
     using System.Collections.Generic;
     
-    public partial class TovarZakaz
+    public partial class PickUpPoint
     {
-        public int ID { get; set; }
-        public int ID_zakaz { get; set; }
-        public int ID_Tovar { get; set; }
-        public int Count { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
+        public PickUpPoint()
+        {
+            this.Order = new HashSet<Order>();
+        }
     
-        public virtual Tovar Tovar { get; set; }
-        public virtual Zakaz Zakaz { get; set; }
+        public int ID { get; set; }
+        public string Adress { get; set; }
+    
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<Order> Order { get; set; }
     }
 }

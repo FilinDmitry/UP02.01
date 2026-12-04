@@ -51,7 +51,7 @@ namespace UP02._01
                 if (UserInfo.curUser != null)
                 {
                     FIO.Text = UserInfo.curUser.FIO;
-                    if (UserInfo.curUser.Role == 1 || UserInfo.curUser.Role == 2)
+                    if (UserInfo.curUser.RoleID == 1 || UserInfo.curUser.RoleID == 2)
                     {
                         OrderBtn.Visibility = Visibility.Visible;
                     }

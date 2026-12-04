@@ -12,18 +12,31 @@ namespace UP02._01
     using System;
     using System.Collections.Generic;
     
-    public partial class TovarCategory
+    public partial class Product
     {
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
-        public TovarCategory()
+        public Product()
         {
-            this.Tovar = new HashSet<Tovar>();
+            this.OrderProduct = new HashSet<OrderProduct>();
         }
     
         public int ID { get; set; }
-        public string Category { get; set; }
+        public string Article { get; set; }
+        public string Name { get; set; }
+        public string Unit { get; set; }
+        public double Price { get; set; }
+        public int Supplier { get; set; }
+        public int ManufacturerID { get; set; }
+        public int CategoryID { get; set; }
+        public int Discount { get; set; }
+        public int Amount { get; set; }
+        public string Description { get; set; }
+        public string ImageUrl { get; set; }
     
+        public virtual Category Category { get; set; }
+        public virtual Manufacturer Manufacturer { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<Tovar> Tovar { get; set; }
+        public virtual ICollection<OrderProduct> OrderProduct { get; set; }
+        public virtual Supplier Supplier1 { get; set; }
     }
 }

@@ -13,10 +13,10 @@ namespace UP02._01
     using System.Data.Entity;
     using System.Data.Entity.Infrastructure;
     
-    public partial class DemoBicycleEntities : DbContext
+    public partial class DemoToysEntities : DbContext
     {
-        public DemoBicycleEntities()
-            : base("name=DemoBicycleEntities")
+        public DemoToysEntities()
+            : base("name=DemoToysEntities")
         {
         }
     
@@ -25,16 +25,16 @@ namespace UP02._01
             throw new UnintentionalCodeFirstException();
         }
     
+        public virtual DbSet<Category> Category { get; set; }
         public virtual DbSet<Manufacturer> Manufacturer { get; set; }
-        public virtual DbSet<Postavshik> Postavshik { get; set; }
-        public virtual DbSet<PunktVidachi> PunktVidachi { get; set; }
+        public virtual DbSet<Order> Order { get; set; }
+        public virtual DbSet<OrderProduct> OrderProduct { get; set; }
+        public virtual DbSet<PickUpPoint> PickUpPoint { get; set; }
+        public virtual DbSet<Product> Product { get; set; }
         public virtual DbSet<Role> Role { get; set; }
         public virtual DbSet<Status> Status { get; set; }
+        public virtual DbSet<Supplier> Supplier { get; set; }
         public virtual DbSet<sysdiagrams> sysdiagrams { get; set; }
-        public virtual DbSet<Tovar> Tovar { get; set; }
-        public virtual DbSet<TovarCategory> TovarCategory { get; set; }
-        public virtual DbSet<TovarZakaz> TovarZakaz { get; set; }
         public virtual DbSet<User> User { get; set; }
-        public virtual DbSet<Zakaz> Zakaz { get; set; }
     }
 }

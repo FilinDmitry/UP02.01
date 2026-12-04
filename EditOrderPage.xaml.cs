@@ -20,8 +20,8 @@ namespace UP02._01
     /// </summary>
     public partial class EditOrderPage : Page
     {
-        Zakaz order = new Zakaz();
-        public EditOrderPage(Zakaz zsk)
+        Order order = new Order();
+        public EditOrderPage(Order zsk)
         {
 
             
@@ -34,7 +34,7 @@ namespace UP02._01
             }
             DataContext = order;
             Stat.ItemsSource = Core.context.Status.ToList();
-            PVZ.ItemsSource = Core.context.PunktVidachi.ToList();
+            PVZ.ItemsSource = Core.context.PickUpPoint.ToList();
         }
 
         private void Del_Click(object sender, RoutedEventArgs e)
@@ -43,9 +43,9 @@ namespace UP02._01
             {
                 return;
             }
-            List<TovarZakaz> tvz = Core.context.TovarZakaz.Where(i => i.ID_zakaz == order.ID).ToList();
-            Core.context.TovarZakaz.RemoveRange(tvz);
-            Core.context.Zakaz.Remove(order);
+            List<OrderProduct> tvz = Core.context.OrderProduct.Where(i => i.OrderID == order.ID).ToList();
+            Core.context.OrderProduct.RemoveRange(tvz);
+            Core.context.Order.Remove(order);
             Core.context.SaveChanges();
             MBHelper.ShowInfo("Успешно удалено");
             NavigationService.Navigate(new OrderPage());
@@ -58,17 +58,17 @@ namespace UP02._01
             {
                 MBHelper.ShowWarning("Доставка не может быть раньше заказа");
             }
-            order.KodForTaking = "";
-            order.PunktVidachi = PVZ.SelectedItem as PunktVidachi;
+            order.CodeForTaking = "";
+            order.PickUpPoint = PVZ.SelectedItem as PickUpPoint;
             order.Status = Stat.SelectedItem as Status;
             order.Article = Name.Text;
-            order.ZakazDate = OrdDate.SelectedDate;
+            order.OrderDate = OrdDate.SelectedDate;
             order.DeliveryDate = DostDate.SelectedDate;
             try
             {
                 if (order.ID == 0)
                 {
-                    Core.context.Zakaz.Add(order);
+                    Core.context.Order.Add(order);
                     
                 }
                 Core.context.SaveChanges();

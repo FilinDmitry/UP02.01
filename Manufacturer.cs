@@ -17,13 +17,13 @@ namespace UP02._01
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
         public Manufacturer()
         {
-            this.Tovar = new HashSet<Tovar>();
+            this.Product = new HashSet<Product>();
         }
     
         public int ID { get; set; }
-        public string Manufacturer1 { get; set; }
+        public string Name { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<Tovar> Tovar { get; set; }
+        public virtual ICollection<Product> Product { get; set; }
     }
 }
