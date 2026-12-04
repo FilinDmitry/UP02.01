@@ -21,5 +21,11 @@ namespace UP02._01
         {
             MessageBox.Show(message, "Внимание", MessageBoxButton.OK, MessageBoxImage.Warning);
         }
+
+        static public MessageBoxResult Ask(string message)
+        {
+            var a = MessageBox.Show(message, "Подтверждение", MessageBoxButton.OKCancel, MessageBoxImage.Warning);
+            return a;
+        }
     }
 }

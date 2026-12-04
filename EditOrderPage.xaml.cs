@@ -39,6 +39,10 @@ namespace UP02._01
 
         private void Del_Click(object sender, RoutedEventArgs e)
         {
+            if (MBHelper.Ask("Вы уверены что хотите удалить заказ?") == MessageBoxResult.Cancel)
+            {
+                return;
+            }
             List<TovarZakaz> tvz = Core.context.TovarZakaz.Where(i => i.ID_zakaz == order.ID).ToList();
             Core.context.TovarZakaz.RemoveRange(tvz);
             Core.context.Zakaz.Remove(order);

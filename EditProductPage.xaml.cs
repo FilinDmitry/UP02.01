@@ -113,6 +113,10 @@ namespace UP02._01
 
         private void Del_Click(object sender, RoutedEventArgs e)
         {
+            if (MBHelper.Ask("Вы уверены что хотите удалить товар?") == MessageBoxResult.Cancel)
+            {
+                return;
+            }
             int ID = prod.ID;
             if (null != Core.context.TovarZakaz.FirstOrDefault(i => i.ID_Tovar == ID))
             {
