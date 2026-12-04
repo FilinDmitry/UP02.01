@@ -32,10 +32,10 @@
         <ComboBox Name="Cat" Grid.Row="2" Grid.Column="2" SelectedItem="{Binding Category}" DisplayMemberPath="Name"></ComboBox>
         <TextBox Name="Name" Grid.Row="1" Grid.Column="2" Text="{Binding Name}"></TextBox>
         <TextBox Name="Desc" Grid.Row="3" Grid.Column="2" Text="{Binding Description}"></TextBox>
-        <ComboBox Name="Sup" Grid.Row="4" Grid.Column="2" SelectedItem="{Binding Supplier1}" DisplayMemberPath="Supplier1"></ComboBox>
+        <ComboBox Name="Sup" Grid.Row="4" Grid.Column="2" SelectedItem="{Binding Supplier}" DisplayMemberPath="Name"></ComboBox>
         <ComboBox Name="Man" Grid.Row="5" Grid.Column="2" SelectedItem="{Binding Manufacturer}" DisplayMemberPath="Name"></ComboBox>
         <TextBox Name="Price"  Grid.Row="6" Grid.Column="2"></TextBox>
-        <TextBox Name="Unit" Grid.Row="7" Grid.Column="2" Text="{Binding Unit}"></TextBox>
+        <TextBox Name="Unit" Grid.Row="7" Grid.Column="2" Text="{Binding MessarmentUnit}"></TextBox>
         <TextBox Name="Amount"  Grid.Row="8" Grid.Column="2" Text="{Binding Amount}"></TextBox>
         <TextBox Name="Disc"  Grid.Row="9" Grid.Column="2" Text="{Binding Discount}"></TextBox>
         <Button Grid.Row="6" Content="Сменить изображение" Click="Button_Click"></Button>

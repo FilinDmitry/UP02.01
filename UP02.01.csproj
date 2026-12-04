@@ -185,7 +185,7 @@
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
     </EmbeddedResource>
-    <None Include="db\DemoToys.bak" />
+    <None Include="db\DemoStroy.bak" />
     <None Include="docs\21 ТестовыеСценарииФилин.docx" />
     <None Include="docs\21 ТестовыеСценарииФилин.pdf" />
     <None Include="docs\Алгоритм разработки приложения.pdf" />
@@ -210,21 +210,7 @@
     <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
   </ItemGroup>
   <ItemGroup>
-    <Resource Include="images\1.JPG" />
-    <Resource Include="images\10.JPG" />
-    <Resource Include="images\2.JPG" />
-    <Resource Include="images\3.JPG" />
-    <Resource Include="images\4.JPG" />
-    <Resource Include="images\5.JPG" />
-    <Resource Include="images\6.JPG" />
-    <Resource Include="images\7.JPG" />
-    <Resource Include="images\8.JPG" />
-    <Resource Include="images\9.JPG" />
-    <Resource Include="images\icon.ico" />
-    <Resource Include="images\icon.jpg" />
-    <Resource Include="images\icon.png" />
-    <Resource Include="images\picture.png" />
-    <Content Include="db\DemoToys.sql" />
+    <Content Include="db\DemoStroy.sql" />
     <Content Include="Model1.Context.tt">
       <Generator>TextTemplatingFileGenerator</Generator>
       <DependentUpon>Model1.edmx</DependentUpon>
@@ -235,6 +221,20 @@
       <DependentUpon>Model1.edmx</DependentUpon>
       <LastGenOutput>Model1.cs</LastGenOutput>
     </Content>
+    <Resource Include="images\2G3280.jpg" />
+    <Resource Include="images\3L7RCZ.jpg" />
+    <Resource Include="images\3XBOTN.jpeg" />
+    <Resource Include="images\BPV4MM.jpg" />
+    <Resource Include="images\F895RB.jpg" />
+    <Resource Include="images\icon.ico" />
+    <Resource Include="images\icon.jpg" />
+    <Resource Include="images\icon.png" />
+    <Resource Include="images\JVL42J.jpg" />
+    <Resource Include="images\MIO8YV.jpg" />
+    <Resource Include="images\picture.png" />
+    <Resource Include="images\PMEZMH.jpg" />
+    <Resource Include="images\S72AM3.jpg" />
+    <Resource Include="images\UER2QD.jpg" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

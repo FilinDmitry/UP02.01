@@ -16,7 +16,7 @@
         <Button Content="Создать заказ" Click="Button_Click">
             <Button.Style>
                 <Style TargetType="Button">
-                    <Setter Property="FontFamily" Value="Arial"></Setter>
+                    <Setter Property="FontFamily" Value="Calibri"></Setter>
                     <Setter Property="Background" Value="{StaticResource AcsendClr}"></Setter>
                     <Setter Property="Visibility" Value="Collapsed"></Setter>
                     <Style.Triggers>
@@ -57,7 +57,7 @@
                         <Button Click="Button_ClickLB" Grid.Row="1" Grid.ColumnSpan="3" Content="Редактировать">
                             <Button.Style>
                                 <Style TargetType="Button">
-                                    <Setter Property="FontFamily" Value="Arial"></Setter>
+                                    <Setter Property="FontFamily" Value="Calibri"></Setter>
                                     <Setter Property="Background" Value="{StaticResource AcsendClr}"></Setter>
                                     <Setter Property="Visibility" Value="Collapsed"></Setter>
                                     <Style.Triggers>
@@ -73,9 +73,9 @@
 
                             <TextBlock TextWrapping="Wrap" Text="{Binding Status.Name}"></TextBlock>
                             <TextBlock Text="{Binding PickUpPoint.Adress}"></TextBlock>
-                            <TextBlock Text="{Binding OrderDate, StringFormat='d'}"></TextBlock>
+                            <TextBlock Text="{Binding CreatedAt, StringFormat='d'}"></TextBlock>
                         </StackPanel>
-                        <TextBlock FontSize="18" Grid.Column="2" HorizontalAlignment="Center" VerticalAlignment="Center" Text="{Binding DeliveryDate, StringFormat='d'}"></TextBlock>
+                        <TextBlock FontSize="18" Grid.Column="2" HorizontalAlignment="Center" VerticalAlignment="Center" Text="{Binding ArrivedAt, StringFormat='d'}"></TextBlock>
                     </Grid>
                 </DataTemplate>
             </ListBox.ItemTemplate>

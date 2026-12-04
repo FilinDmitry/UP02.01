@@ -35,13 +35,16 @@
                 
                 <ComboBoxItem Content="количество на складе (убыв)"></ComboBoxItem>
                 <ComboBoxItem Content="количество на складе (возраст)"></ComboBoxItem>
+
+                <ComboBoxItem Content="скидке (убыв)"></ComboBoxItem>
+                <ComboBoxItem Content="скидке (возраст)"></ComboBoxItem>
             </ComboBox>
-            <ComboBox MinWidth="100" SelectionChanged="ComboBox_SelectionChanged" x:Name="CB_Filter" DisplayMemberPath="Supplier1">
+            <ComboBox MinWidth="100" SelectionChanged="ComboBox_SelectionChanged" x:Name="CB_Filter" DisplayMemberPath="Name">
             </ComboBox>
             <Button Click="Button_Click" Content="Добавить товар">
                 <Button.Style>
                     <Style TargetType="Button">
-                        <Setter Property="FontFamily" Value="Arial"></Setter>
+                        <Setter Property="FontFamily" Value="Calibri"></Setter>
                         <Setter Property="Background" Value="{StaticResource AcsendClr}"></Setter>
                         <Setter Property="Visibility" Value="Collapsed"></Setter>
                         <Style.Triggers>
@@ -71,7 +74,7 @@
                             <Style TargetType="Grid">
                                 <Style.Triggers>
                                     <DataTrigger Binding="{Binding isLargeDiscount}" Value="True">
-                                        <Setter Property="Background" Value="#FFDEAD"></Setter>
+                                        <Setter Property="Background" Value="#F4A460"></Setter>
                                     </DataTrigger>
                                     <DataTrigger Binding="{Binding isAvaliable}" Value="False">
                                         <Setter Property="Background" Value="LightBlue"></Setter>
@@ -84,7 +87,7 @@
                         <Button Click="Button_ClickLB" Grid.Row="1" Grid.ColumnSpan="3" Content="Редактировать">
                             <Button.Style>
                                 <Style TargetType="Button">
-                                    <Setter Property="FontFamily" Value="Arial"></Setter>
+                                    <Setter Property="FontFamily" Value="Calibri"></Setter>
                                     <Setter Property="Background" Value="{StaticResource AcsendClr}"></Setter>
                                     <Setter Property="Visibility" Value="Collapsed"></Setter>
                                     <Style.Triggers>
@@ -101,10 +104,10 @@
                             
                             <TextBlock TextWrapping="Wrap" Text="{Binding Description, StringFormat='Описание товара: {0}'}"></TextBlock>
                             <TextBlock Text="{Binding Manufacturer.Name, StringFormat='Производитель: {0}'}"></TextBlock>
-                            <TextBlock Text="{Binding Supplier1.Supplier1, StringFormat='Поставщик: {0}'}"></TextBlock>
+                            <TextBlock Text="{Binding Supplier.Name, StringFormat='Поставщик: {0}'}"></TextBlock>
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Text="Цена: "></TextBlock>
-                                <TextBlock Margin="5" FontFamily="Arial" Foreground="Red" TextDecorations="Strikethrough" Text="{Binding Price, StringFormat={}{0:N2} }">
+                                <TextBlock Margin="5" FontFamily="Calibri" Foreground="Red" TextDecorations="Strikethrough" Text="{Binding Price, StringFormat={}{0:N2} }">
                                     <TextBlock.Style>
                                         <Style TargetType="TextBlock">
                                             <Setter Property="Visibility" Value="Hidden"></Setter>
@@ -118,7 +121,7 @@
                                 </TextBlock>
                                 <TextBlock Text="{Binding newPrice, StringFormat={}{0:N2}}"></TextBlock>
                             </StackPanel>
-                            <TextBlock Text="{Binding Unit, StringFormat='Единица измрения: {0}'}"></TextBlock>
+                            <TextBlock Text="{Binding MessarmentUnit, StringFormat='Единица измрения: {0}'}"></TextBlock>
                             <TextBlock Text="{Binding Amount, StringFormat='Количество на складе: {0}'}"></TextBlock>
                         </StackPanel>
                         <TextBlock FontSize="18" Grid.Column="2" HorizontalAlignment="Center" VerticalAlignment="Center" Text="{Binding Discount, StringFormat=-{0}%}"></TextBlock>

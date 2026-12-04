@@ -26,11 +26,11 @@ namespace UP02._01
             InitializeComponent();
             ProdLst = Core.context.Product.ToList();
             MainLV.ItemsSource = ProdLst;
-            List<Supplier> lstSup = Core.context.Supplier.ToList();
-            lstSup.Insert(0, new Supplier() 
+            List<Manufacturer> lstSup = Core.context.Manufacturer.ToList();
+            lstSup.Insert(0, new Manufacturer() 
             {   
                 ID = 0,
-                Supplier1 = "Все поставщики" 
+                Name = "Все производители" 
             });
             CB_Filter.ItemsSource = lstSup;
             CB_Filter.SelectedIndex = 0;
@@ -50,10 +50,10 @@ namespace UP02._01
         {
             List<Product> filter = ProdLst;
             string s = TB_Search.Text.ToLower();
-            filter = filter.Where(f => f.info.ToLower().Contains(s) || f.Manufacturer.Name.ToLower().Contains(s) || f.Supplier1.Supplier1.ToLower().Contains(s)).ToList();
+            filter = filter.Where(f => f.info.ToLower().Contains(s) || f.Manufacturer.Name.ToLower().Contains(s) || f.Supplier.Name.ToLower().Contains(s)).ToList();
             if (CB_Filter.SelectedIndex != 0)
             {
-                filter = filter.Where(i => i.Supplier1.Supplier1.Contains((CB_Filter.SelectedItem as Supplier).Supplier1)).ToList();
+                filter = filter.Where(i => i.Manufacturer.Name.Contains((CB_Filter.SelectedItem as Manufacturer).Name)).ToList();
 
             }
             switch (CB_Sort.SelectedIndex)
@@ -67,6 +67,14 @@ namespace UP02._01
 
                 case 3:
                     filter = filter.OrderBy(f => f.Amount).ToList();
+                    break;
+
+                case 4:
+                    filter = filter.OrderByDescending(f => f.Discount).ToList();
+                    break;
+
+                case 5:
+                    filter = filter.OrderBy(f => f.Discount).ToList();
                     break;
 
                 case 0:

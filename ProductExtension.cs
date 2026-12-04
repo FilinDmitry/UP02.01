@@ -12,7 +12,7 @@ namespace UP02._01
         public string ImageConverter => (ImageUrl != null) ? $"{Environment.CurrentDirectory}/images/{this.ImageUrl}" : "images/picture.png";
 
         public bool isDiscount => Discount > 0;
-        public bool isLargeDiscount => Discount > 17;
+        public bool isLargeDiscount => Discount > 12;
 
         public double newPrice => Price / 100 * (100 - Discount);
 

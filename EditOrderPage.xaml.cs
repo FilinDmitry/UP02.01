@@ -62,8 +62,8 @@ namespace UP02._01
             order.PickUpPoint = PVZ.SelectedItem as PickUpPoint;
             order.Status = Stat.SelectedItem as Status;
             order.Article = Name.Text;
-            order.OrderDate = OrdDate.SelectedDate;
-            order.DeliveryDate = DostDate.SelectedDate;
+            order.CreatedAt = OrdDate.SelectedDate;
+            order.ArrivedAt = DostDate.SelectedDate;
             try
             {
                 if (order.ID == 0)

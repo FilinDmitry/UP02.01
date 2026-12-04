@@ -105,12 +105,12 @@ namespace UP02._01
                 prod.Name = Name.Text;
                 prod.CategoryID = ((Category)Cat.SelectedItem).ID;
                 prod.ManufacturerID = ((Manufacturer)Man.SelectedItem).ID;
-                prod.Supplier = ((Supplier)Sup.SelectedItem).ID;
+                prod.SupplierID = ((Supplier)Sup.SelectedItem).ID;
                 prod.Description = Desc.Text;
                 prod.Price = price;
                 prod.Amount = amount;
                 prod.Discount = disc;
-                prod.Unit = Unit.Text;
+                prod.MessarmentUnit = Unit.Text;
                 if (prod.ID == 0)
                 {
                     Core.context.Product.Add(prod);

@@ -21,9 +21,9 @@ namespace UP02._01
         }
     
         public int ID { get; set; }
-        public Nullable<System.DateTime> OrderDate { get; set; }
-        public Nullable<System.DateTime> DeliveryDate { get; set; }
-        public int IDPickUpPoint { get; set; }
+        public Nullable<System.DateTime> CreatedAt { get; set; }
+        public Nullable<System.DateTime> ArrivedAt { get; set; }
+        public int PickUpPointID { get; set; }
         public Nullable<int> ClientID { get; set; }
         public string CodeForTaking { get; set; }
         public int StatusID { get; set; }

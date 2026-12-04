@@ -23,9 +23,9 @@ namespace UP02._01
         public int ID { get; set; }
         public string Article { get; set; }
         public string Name { get; set; }
-        public string Unit { get; set; }
+        public string MessarmentUnit { get; set; }
         public double Price { get; set; }
-        public int Supplier { get; set; }
+        public int SupplierID { get; set; }
         public int ManufacturerID { get; set; }
         public int CategoryID { get; set; }
         public int Discount { get; set; }
@@ -37,6 +37,6 @@ namespace UP02._01
         public virtual Manufacturer Manufacturer { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<OrderProduct> OrderProduct { get; set; }
-        public virtual Supplier Supplier1 { get; set; }
+        public virtual Supplier Supplier { get; set; }
     }
 }
