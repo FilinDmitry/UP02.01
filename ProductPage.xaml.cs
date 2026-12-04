@@ -26,7 +26,14 @@ namespace UP02._01
             InitializeComponent();
             ProdLst = Core.context.Product.ToList();
             MainLV.ItemsSource = ProdLst;
-
+            List<Supplier> lstSup = Core.context.Supplier.ToList();
+            lstSup.Insert(0, new Supplier() 
+            {   
+                ID = 0,
+                Supplier1 = "Все поставщики" 
+            });
+            CB_Filter.ItemsSource = lstSup;
+            CB_Filter.SelectedIndex = 0;
         }
 
         private void ComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
@@ -44,18 +51,9 @@ namespace UP02._01
             List<Product> filter = ProdLst;
             string s = TB_Search.Text.ToLower();
             filter = filter.Where(f => f.info.ToLower().Contains(s) || f.Manufacturer.Name.ToLower().Contains(s) || f.Supplier1.Supplier1.ToLower().Contains(s)).ToList();
-            switch (CB_Filter.SelectedIndex)
+            if (CB_Filter.SelectedIndex != 0)
             {
-                case 1:
-                    filter = filter.Where(f => f.Discount < 12).ToList();
-                    break;
-                case 2:
-                    filter = filter.Where(f => f.Discount >= 12 && f.Discount <19).ToList();
-                    break;
-                    
-                case 3:
-                    filter = filter.Where(f => f.Discount >= 19).ToList();
-                    break;
+                filter = filter.Where(i => i.Supplier1.Supplier1.Contains((CB_Filter.SelectedItem as Supplier).Supplier1)).ToList();
 
             }
             switch (CB_Sort.SelectedIndex)
@@ -69,12 +67,6 @@ namespace UP02._01
 
                 case 3:
                     filter = filter.OrderBy(f => f.Amount).ToList();
-                    break;
-                case 4:
-                    filter = filter.OrderByDescending(f => f.Discount).ToList();
-                    break;
-                case 5:
-                    filter = filter.OrderBy(f => f.Discount).ToList();
                     break;
 
                 case 0:

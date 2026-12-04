@@ -35,15 +35,8 @@
                 
                 <ComboBoxItem Content="количество на складе (убыв)"></ComboBoxItem>
                 <ComboBoxItem Content="количество на складе (возраст)"></ComboBoxItem>
-                
-                <ComboBoxItem Content="действующей скидке (убыв)"></ComboBoxItem>
-                <ComboBoxItem Content="действующей скидке (возраст)"></ComboBoxItem>
             </ComboBox>
-            <ComboBox MinWidth="100" SelectionChanged="ComboBox_SelectionChanged" x:Name="CB_Filter">
-                <ComboBoxItem Content="Все диапазоны"></ComboBoxItem>
-                <ComboBoxItem Content="0-11,99%"></ComboBoxItem>
-                <ComboBoxItem Content="12-18,99%"></ComboBoxItem>
-                <ComboBoxItem Content="19% +"></ComboBoxItem>
+            <ComboBox MinWidth="100" SelectionChanged="ComboBox_SelectionChanged" x:Name="CB_Filter" DisplayMemberPath="Supplier1">
             </ComboBox>
             <Button Click="Button_Click" Content="Добавить товар">
                 <Button.Style>
@@ -78,10 +71,10 @@
                             <Style TargetType="Grid">
                                 <Style.Triggers>
                                     <DataTrigger Binding="{Binding isLargeDiscount}" Value="True">
-                                        <Setter Property="Background" Value="#483D8B"></Setter>
+                                        <Setter Property="Background" Value="#FFDEAD"></Setter>
                                     </DataTrigger>
                                     <DataTrigger Binding="{Binding isAvaliable}" Value="False">
-                                        <Setter Property="Background" Value="Gray"></Setter>
+                                        <Setter Property="Background" Value="LightBlue"></Setter>
                                     </DataTrigger>
                                 </Style.Triggers>
                                 
