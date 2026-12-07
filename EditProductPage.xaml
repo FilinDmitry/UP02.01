@@ -35,7 +35,7 @@
         <ComboBox Name="Sup" Grid.Row="4" Grid.Column="2" SelectedItem="{Binding Supplier}" DisplayMemberPath="Name"></ComboBox>
         <ComboBox Name="Man" Grid.Row="5" Grid.Column="2" SelectedItem="{Binding Manufacturer}" DisplayMemberPath="Name"></ComboBox>
         <TextBox Name="Price"  Grid.Row="6" Grid.Column="2"></TextBox>
-        <TextBox Name="Unit" Grid.Row="7" Grid.Column="2" Text="{Binding MessarmentUnit}"></TextBox>
+        <TextBox Name="Unit" Grid.Row="7" Grid.Column="2" Text="{Binding Units}"></TextBox>
         <TextBox Name="Amount"  Grid.Row="8" Grid.Column="2" Text="{Binding Amount}"></TextBox>
         <TextBox Name="Disc"  Grid.Row="9" Grid.Column="2" Text="{Binding Discount}"></TextBox>
         <Button Grid.Row="6" Content="Сменить изображение" Click="Button_Click"></Button>

@@ -23,7 +23,7 @@ namespace UP02._01
         public int ID { get; set; }
         public string Article { get; set; }
         public string Name { get; set; }
-        public string MessarmentUnit { get; set; }
+        public string Units { get; set; }
         public double Price { get; set; }
         public int SupplierID { get; set; }
         public int ManufacturerID { get; set; }

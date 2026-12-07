@@ -28,8 +28,8 @@
         <ComboBox Name="Stat" Grid.Row="2" Grid.Column="2" SelectedItem="{Binding Status}" DisplayMemberPath="Name"></ComboBox>
         <TextBox Name="Name" Grid.Row="1" Grid.Column="2" Text="{Binding Article}"></TextBox>
         <ComboBox Name="PVZ" Grid.Row="3" Grid.Column="2" SelectedItem="{Binding PickUpPoint}" DisplayMemberPath="Adress"></ComboBox>
-        <DatePicker Name="OrdDate" Grid.Row="4" Grid.Column="2" SelectedDate="{Binding CreatedAt}"></DatePicker>
-        <DatePicker Name="DostDate" Grid.Row="5" Grid.Column="2" SelectedDate="{Binding ArrivedAt}"></DatePicker>
+        <DatePicker Name="OrdDate" Grid.Row="4" Grid.Column="2" SelectedDate="{Binding OrderDate}"></DatePicker>
+        <DatePicker Name="DostDate" Grid.Row="5" Grid.Column="2" SelectedDate="{Binding DeliveryDate}"></DatePicker>
         <TextBlock Grid.Column="1" Grid.Row="1" Text="артикул"></TextBlock>
         <TextBlock Grid.Column="1" Grid.Row="2" Text="Статус"></TextBlock>
         <TextBlock Grid.Column="1" Grid.Row="3" Text="Адрес ПВЗ"></TextBlock>

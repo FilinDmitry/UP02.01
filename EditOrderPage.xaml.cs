@@ -54,16 +54,22 @@ namespace UP02._01
 
         private void Button_Click_1(object sender, RoutedEventArgs e)
         {
+            if (OrdDate == null || DostDate == null)
+            {
+                MBHelper.ShowWarning("Заполнитеты дату доставки и дату заказа");
+                return;
+            }
             if (OrdDate.SelectedDate > DostDate.SelectedDate)
             {
                 MBHelper.ShowWarning("Доставка не может быть раньше заказа");
+                return;
             }
             order.CodeForTaking = "";
             order.PickUpPoint = PVZ.SelectedItem as PickUpPoint;
             order.Status = Stat.SelectedItem as Status;
             order.Article = Name.Text;
-            order.CreatedAt = OrdDate.SelectedDate;
-            order.ArrivedAt = DostDate.SelectedDate;
+            order.OrderDate = (DateTime)OrdDate.SelectedDate;
+            order.DeliveryDate = (DateTime)DostDate.SelectedDate;
             try
             {
                 if (order.ID == 0)

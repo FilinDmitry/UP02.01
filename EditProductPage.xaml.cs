@@ -110,7 +110,7 @@ namespace UP02._01
                 prod.Price = price;
                 prod.Amount = amount;
                 prod.Discount = disc;
-                prod.MessarmentUnit = Unit.Text;
+                prod.Units = Unit.Text;
                 if (prod.ID == 0)
                 {
                     Core.context.Product.Add(prod);

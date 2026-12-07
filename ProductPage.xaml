@@ -91,7 +91,7 @@
                                     <Setter Property="Background" Value="{StaticResource AcsendClr}"></Setter>
                                     <Setter Property="Visibility" Value="Collapsed"></Setter>
                                     <Style.Triggers>
-                                        <DataTrigger Binding="{Binding Source={x:Static local:UserInfo.curUser}, Path=RoleID}" Value="1">
+                                        <DataTrigger Binding="{Binding Source={x:Static local:UserInfo:CurUser}, Path=RoleID}" Value="1">
                                             <Setter Property="Visibility" Value="Visible"></Setter>
                                         </DataTrigger>
                                     </Style.Triggers>
@@ -121,7 +121,7 @@
                                 </TextBlock>
                                 <TextBlock Text="{Binding newPrice, StringFormat={}{0:N2}}"></TextBlock>
                             </StackPanel>
-                            <TextBlock Text="{Binding MessarmentUnit, StringFormat='Единица измрения: {0}'}"></TextBlock>
+                            <TextBlock Text="{Binding Units, StringFormat='Единица измрения: {0}'}"></TextBlock>
                             <TextBlock Text="{Binding Amount, StringFormat='Количество на складе: {0}'}"></TextBlock>
                         </StackPanel>
                         <TextBlock FontSize="18" Grid.Column="2" HorizontalAlignment="Center" VerticalAlignment="Center" Text="{Binding Discount, StringFormat=-{0}%}"></TextBlock>
