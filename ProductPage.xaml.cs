@@ -26,11 +26,11 @@ namespace UP02._01
             InitializeComponent();
             ProdLst = Core.context.Product.ToList();
             MainLV.ItemsSource = ProdLst;
-            List<Manufacturer> lstSup = Core.context.Manufacturer.ToList();
-            lstSup.Insert(0, new Manufacturer() 
+            List<Supplier> lstSup = Core.context.Supplier.ToList();
+            lstSup.Insert(0, new Supplier() 
             {   
                 ID = 0,
-                Name = "Все производители" 
+                Name = "Все поставщики" 
             });
             CB_Filter.ItemsSource = lstSup;
             CB_Filter.SelectedIndex = 0;
@@ -53,7 +53,7 @@ namespace UP02._01
             filter = filter.Where(f => f.info.ToLower().Contains(s) || f.Manufacturer.Name.ToLower().Contains(s) || f.Supplier.Name.ToLower().Contains(s)).ToList();
             if (CB_Filter.SelectedIndex != 0)
             {
-                filter = filter.Where(i => i.Manufacturer.Name.Contains((CB_Filter.SelectedItem as Manufacturer).Name)).ToList();
+                filter = filter.Where(i => i.Supplier.Name.Contains((CB_Filter.SelectedItem as Supplier).Name)).ToList();
 
             }
             switch (CB_Sort.SelectedIndex)

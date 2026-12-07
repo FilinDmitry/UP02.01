@@ -1,8 +1,8 @@
 ﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-    <Color x:Key="Second">#DAA520</Color>
+    <Color x:Key="Second">#7FFF00</Color>
     <Color x:Key="Main">#FFFFFF</Color>
-    <Color x:Key="Acsend">#B8860B</Color>
+    <Color x:Key="Acsend">#00FA9A</Color>
     <SolidColorBrush Color="{StaticResource Second}" x:Key="SecondClr"></SolidColorBrush>
     <SolidColorBrush Color="{StaticResource Acsend}" x:Key="AcsendClr"></SolidColorBrush>
     <Style TargetType="TextBlock">

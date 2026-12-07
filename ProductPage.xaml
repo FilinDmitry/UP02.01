@@ -74,7 +74,7 @@
                             <Style TargetType="Grid">
                                 <Style.Triggers>
                                     <DataTrigger Binding="{Binding isLargeDiscount}" Value="True">
-                                        <Setter Property="Background" Value="#F4A460"></Setter>
+                                        <Setter Property="Background" Value="#2E8B57"></Setter>
                                     </DataTrigger>
                                     <DataTrigger Binding="{Binding isAvaliable}" Value="False">
                                         <Setter Property="Background" Value="LightBlue"></Setter>
@@ -91,7 +91,7 @@
                                     <Setter Property="Background" Value="{StaticResource AcsendClr}"></Setter>
                                     <Setter Property="Visibility" Value="Collapsed"></Setter>
                                     <Style.Triggers>
-                                        <DataTrigger Binding="{Binding Source={x:Static local:UserInfo:CurUser}, Path=RoleID}" Value="1">
+                                        <DataTrigger Binding="{Binding Source={x:Static local:UserInfo.curUser}, Path=RoleID}" Value="1">
                                             <Setter Property="Visibility" Value="Visible"></Setter>
                                         </DataTrigger>
                                     </Style.Triggers>
