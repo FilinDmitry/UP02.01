@@ -12,6 +12,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.IO;
+using System.Drawing;
 
 namespace UP02._01
 {
@@ -53,12 +54,22 @@ namespace UP02._01
             };
             if (dlg.ShowDialog() == true)
             {
+
                 
-                {
                     if (prod.ImageUrl != null)
                     {
                         try
                         {
+                        using (var image = new Bitmap(dlg.FileName))
+                        {
+                            int width = image.Width;
+                            int height = image.Height;
+                            if (width > 300 && height > 200)
+                            {
+                                MBHelper.ShowWarning("Изображение имеет слишком большой размер, укажите другое изображение");
+                                return;
+                            }
+                        }
                             File.Delete(Path.Combine(Environment.CurrentDirectory + "\\images", prod.ImageUrl));
                         }
                         catch
@@ -75,11 +86,11 @@ namespace UP02._01
                         Core.context.SaveChanges();
                         NavigationService.Navigate(new EditProductPage(prod));
                     }
-                }
-                
             }
-            
+                
         }
+            
+        
 
         private void Button_Click_1(object sender, RoutedEventArgs e)
         {
