@@ -1,0 +1,15 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Страница-1" id="wCNSdTYR03LFwmadQIDL">
+    <mxGraphModel dx="1890" dy="1130" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <UserObject label="&lt;img src=&quot;https://plantuml.planeta-team.ru/png/VL9jIiD04FsVKmpzPQ7D0QG8nGCeU01PcjW6sWJIRH5KQ8huHq4F85Hl44fhlsnxXTaRERERf5cf_YXfPjwyUUzDklwD11b17BGx4hmWzbioY497j6GKGmKdkCEDUi45FQUOgZ7E-Rq2eW_Dwq7VZmle6yxm6vUunQLAr5YDD7odHXbOUBtWGFnEH5lwpV0BvmMc9qBHjZYdXeDu5yGxCZ9eSgkUSGMu_rUV64gZqKY5ndsz_dSvN_uBh6Kx78m8srrVQqz9oPfqZqd0XbQkL5A1EmVWCeuytds24nQh4efans40-z0IjOSgOPj3QQ2sorGzaTDNHbn5SGRvv3Q1yWZMcDQCUmeRrpLGZpHCphFW2ugBs2ClnnKbHA37CGLUp7zCaiNaUOTC-sR-Gv-BKUL3B75U7awhMGg3bZmwN3AHZvUYqUFP0IX-9j85VGMkS2HsnLfcjxI58wKIDZkwHLsg7HXoINIr8jQ6wrendO9_A_tGopy4xjjPb13wkAvxPg15mtdu0G00&quot; alt=&quot;PlantUML diagram&quot;&gt;" link="&lt;img src=&quot;https://plantuml.planeta-team.ru/png/VL9jIiD04FsVKmpzPQ7D0QG8nGCeU01PcjW6sWJIRH5KQ8huHq4F85Hl44fhlsnxXTaRERERf5cf_YXfPjwyUUzDklwD11b17BGx4hmWzbioY497j6GKGmKdkCEDUi45FQUOgZ7E-Rq2eW_Dwq7VZmle6yxm6vUunQLAr5YDD7odHXbOUBtWGFnEH5lwpV0BvmMc9qBHjZYdXeDu5yGxCZ9eSgkUSGMu_rUV64gZqKY5ndsz_dSvN_uBh6Kx78m8srrVQqz9oPfqZqd0XbQkL5A1EmVWCeuytds24nQh4efans40-z0IjOSgOPj3QQ2sorGzaTDNHbn5SGRvv3Q1yWZMcDQCUmeRrpLGZpHCphFW2ugBs2ClnnKbHA37CGLUp7zCaiNaUOTC-sR-Gv-BKUL3B75U7awhMGg3bZmwN3AHZvUYqUFP0IX-9j85VGMkS2HsnLfcjxI58wKIDZkwHLsg7HXoINIr8jQ6wrendO9_A_tGopy4xjjPb13wkAvxPg15mtdu0G00&quot; alt=&quot;PlantUML diagram&quot;&gt;" id="6Ubd5cf1ViAh-EoE0EB4-1">
+          <mxCell parent="1" style="text;whiteSpace=wrap;html=1;fontSize=13;fontColor=#1B1F24;" vertex="1">
+            <mxGeometry height="40" width="30" x="120" y="200" as="geometry" />
+          </mxCell>
+        </UserObject>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
