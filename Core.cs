@@ -8,6 +8,6 @@ namespace UP02._01
 {
     public class Core
     {
-        public static DemoShoesEntities context = new DemoShoesEntities();
+        public static DemoShoesEntities1 context = new DemoShoesEntities1();
     }
 }

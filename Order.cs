@@ -27,7 +27,6 @@ namespace UP02._01
         public Nullable<int> ClientID { get; set; }
         public string CodeForTaking { get; set; }
         public int StatusID { get; set; }
-        public string Article { get; set; }
     
         public virtual PickUpPoint PickUpPoint { get; set; }
         public virtual Status Status { get; set; }
