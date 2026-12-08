@@ -192,6 +192,8 @@
     <None Include="db\Filin 21.bak" />
     <None Include="docs\21 ТестовыеСценарииФилин.docx" />
     <None Include="docs\21 ТестовыеСценарииФилин.pdf" />
+    <None Include="docs\21ДиаграммаПрецедентовФилин.drawio" />
+    <None Include="docs\21ДиаграммаПрецедентовФилин.pdf" />
     <None Include="docs\Алгоритм разработки приложения.pdf" />
     <None Include="Model1.edmx.diagram">
       <DependentUpon>Model1.edmx</DependentUpon>
