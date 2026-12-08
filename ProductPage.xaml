@@ -98,7 +98,7 @@
                                 </Style>
                             </Button.Style>
                         </Button>
-                        <Image Source="{Binding ImageConverter}" Width="250" Height="150" Stretch="Uniform"></Image>
+                        <Image Source="{Binding ImageConverterBitmap}" Width="250" Height="150" Stretch="Uniform"></Image>
                         <StackPanel Grid.Column="1">
                         <TextBlock FontWeight="Bold" Grid.Row="0" Grid.Column="1" Text="{Binding info}" TextTrimming="CharacterEllipsis"></TextBlock>
                             

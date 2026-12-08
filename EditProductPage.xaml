@@ -27,7 +27,7 @@
             <RowDefinition></RowDefinition>
             <RowDefinition></RowDefinition>
         </Grid.RowDefinitions>
-        <Image Name="Img" Grid.RowSpan="5" Source="{Binding ImageConverter}"></Image>
+        <Image Name="Img" Grid.RowSpan="5" Source="{Binding ImageConverterBitmap}"></Image>
         <TextBox Name="ID" Grid.Row="0" Grid.Column="2" Text="{Binding ID}" IsEnabled="False"></TextBox>
         <ComboBox Name="Cat" Grid.Row="2" Grid.Column="2" SelectedItem="{Binding Category}" DisplayMemberPath="Name"></ComboBox>
         <TextBox Name="Name" Grid.Row="1" Grid.Column="2" Text="{Binding Name}"></TextBox>

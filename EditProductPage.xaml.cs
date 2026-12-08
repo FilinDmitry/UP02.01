@@ -56,10 +56,10 @@ namespace UP02._01
             {
 
                 
-                    if (prod.ImageUrl != null)
+                if (prod.ImageUrl != null)
+                {
+                    try
                     {
-                        try
-                        {
                         using (var image = new Bitmap(dlg.FileName))
                         {
                             int width = image.Width;
@@ -70,22 +70,26 @@ namespace UP02._01
                                 //return;
                             }
                         }
-                            File.Delete(Path.Combine(Environment.CurrentDirectory + "\\images", prod.ImageUrl));
+                        string old = prod.ImageUrl;
                         string name = dlg.FileName;
                         string folder = Path.Combine(Environment.CurrentDirectory + "\\images", Path.GetFileName(name));
-                        File.Copy(dlg.FileName, folder, true);
                         if (prod != null)
                         {
+                            
                             prod.ImageUrl = Path.GetFileName(name);
                             Core.context.SaveChanges();
-                            NavigationService.Navigate(new EditProductPage(prod));
+                            
                         }
+                        File.Delete(Path.Combine(Environment.CurrentDirectory + "\\images", old));
+                        
+                        File.Copy(dlg.FileName, folder, true);
+                        NavigationService.Navigate(new EditProductPage(prod));
                     }
-                        catch (Exception ex)
-                        {
-                        MessageBox.Show(ex.ToString());
-                        }
+                    catch (Exception ex)
+                    {
+                        MBHelper.ShowError("Что-то пошло не так");
                     }
+                }
                     
             }
                 

@@ -4,13 +4,30 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
+using System.Windows.Media.Imaging;
 
 namespace UP02._01
 {
     public partial class Product
     {
-        public string ImageConverter => (ImageUrl != null) ? $"{Environment.CurrentDirectory}/images/{this.ImageUrl}" : "images/picture.png";
+        public string ImageConverter => (ImageUrl != null) ? $"{Environment.CurrentDirectory}/images/{this.ImageUrl}" : $"{Environment.CurrentDirectory}/images/picture.png";
 
+        public BitmapImage ImageConverterBitmap
+        {
+            get
+            {
+                if (ImageConverter == null)
+                {
+                    return null;
+                }
+                BitmapImage bmp = new BitmapImage();
+                bmp.BeginInit();
+                bmp.CacheOption = BitmapCacheOption.OnLoad;
+                bmp.UriSource = new Uri(ImageConverter, UriKind.Absolute);
+                bmp.EndInit();
+                return bmp;
+            }
+        }
         public bool isDiscount => Discount > 0;
         public bool isLargeDiscount => Discount > 15;
 
