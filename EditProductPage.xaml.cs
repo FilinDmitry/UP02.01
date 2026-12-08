@@ -67,25 +67,26 @@ namespace UP02._01
                             if (width > 300 && height > 200)
                             {
                                 MBHelper.ShowWarning("Изображение имеет слишком большой размер, укажите другое изображение");
-                                return;
+                                //return;
                             }
                         }
                             File.Delete(Path.Combine(Environment.CurrentDirectory + "\\images", prod.ImageUrl));
-                        }
-                        catch
-                        { 
-                        
+                        string name = dlg.FileName;
+                        string folder = Path.Combine(Environment.CurrentDirectory + "\\images", Path.GetFileName(name));
+                        File.Copy(dlg.FileName, folder, true);
+                        if (prod != null)
+                        {
+                            prod.ImageUrl = Path.GetFileName(name);
+                            Core.context.SaveChanges();
+                            NavigationService.Navigate(new EditProductPage(prod));
                         }
                     }
-                    string name = dlg.FileName;
-                    string folder = Path.Combine(Environment.CurrentDirectory + "\\images", Path.GetFileName(name));
-                    File.Copy(dlg.FileName, folder, true);
-                    if (prod != null)
-                    {
-                        prod.ImageUrl = Path.GetFileName(name);
-                        Core.context.SaveChanges();
-                        NavigationService.Navigate(new EditProductPage(prod));
+                        catch (Exception ex)
+                        {
+                        MessageBox.Show(ex.ToString());
+                        }
                     }
+                    
             }
                 
         }
