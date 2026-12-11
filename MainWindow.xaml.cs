@@ -25,7 +25,11 @@ namespace UP02._01
         {
             InitializeComponent();
         }
-
+        /// <summary>
+        /// Нажатие кнопки выхода из аккаунта
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
         private void ExitBtn_Click(object sender, RoutedEventArgs e)
         {
             UserInfo.isAuth = false;

@@ -43,7 +43,11 @@ namespace UP02._01
             Price.Text = this.prod.Price.ToString("F2");
 
         }
-
+        /// <summary>
+        /// Открытие диалога для загрузки изображения и его дальнейшая подгрузка
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
         private void Button_Click(object sender, RoutedEventArgs e)
         {
             var dlg = new Microsoft.Win32.OpenFileDialog()
