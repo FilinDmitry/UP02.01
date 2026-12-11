@@ -195,6 +195,7 @@
     <None Include="docs\21ДиаграммаПрецедентовФилин.drawio" />
     <None Include="docs\21ДиаграммаПрецедентовФилин.pdf" />
     <None Include="docs\Алгоритм разработки приложения.pdf" />
+    <None Include="docs\Результат работы приложения.docx" />
     <None Include="Model1.edmx.diagram">
       <DependentUpon>Model1.edmx</DependentUpon>
     </None>
