@@ -29,7 +29,11 @@ namespace UP02._01
         {
             NavigationService.Navigate(new ProductPage());
         }
-
+        /// <summary>
+        /// Нажатие на кнопку авторизации
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
         private void Button_Click_1(object sender, RoutedEventArgs e)
         {
             User u = Core.context.User.FirstOrDefault(us => us.Login == Login.Text && us.Password == Passwrod.Text);

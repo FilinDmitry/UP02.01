@@ -25,7 +25,11 @@ namespace UP02._01
             InitializeComponent();
             MainLV.ItemsSource = Core.context.Order.ToList();
         }
-
+        /// <summary>
+        /// Нажатие кнопки редактирвоние заказа, открывает новую страницу для редактирования
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
         private void Button_ClickLB(object sender, RoutedEventArgs e)
         {
             Button button = (Button)sender;
