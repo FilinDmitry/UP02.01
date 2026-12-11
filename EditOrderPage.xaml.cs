@@ -36,7 +36,11 @@ namespace UP02._01
             Stat.ItemsSource = Core.context.Status.ToList();
             PVZ.ItemsSource = Core.context.PunktVidachi.ToList();
         }
-
+        /// <summary>
+        /// Удаление заказа
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
         private void Del_Click(object sender, RoutedEventArgs e)
         {
             if (MBHelper.Ask("Вы уверены что хотите удалить заказ?") == MessageBoxResult.Cancel)

@@ -38,7 +38,9 @@ namespace UP02._01
         {
             Filter();
         }
-
+        /// <summary>
+        /// Событие для изменение списка, согласно поиску, сортировке и фильтрации
+        /// </summary>
         private void Filter()
         {
             List<Tovar> filter = ProdLst;
