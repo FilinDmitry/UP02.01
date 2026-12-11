@@ -45,7 +45,7 @@ namespace UP02._01
             }
             else
             {
-                MessageBox.Show("Пароль не верный");
+                MBHelper.ShowWarning("Неверный логин или пароль");
             }
         }
     }

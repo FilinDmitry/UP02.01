@@ -195,6 +195,7 @@
       <Generator>EntityModelCodeGenerator</Generator>
       <LastGenOutput>Model1.Designer.cs</LastGenOutput>
     </EntityDeploy>
+    <None Include="docs\Результат работы приложения игрушки.docx" />
     <None Include="Model1.edmx.diagram">
       <DependentUpon>Model1.edmx</DependentUpon>
     </None>
@@ -212,20 +213,20 @@
     <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
   </ItemGroup>
   <ItemGroup>
-    <Resource Include="images\1.JPG" />
-    <Resource Include="images\10.JPG" />
-    <Resource Include="images\2.JPG" />
-    <Resource Include="images\3.JPG" />
-    <Resource Include="images\4.JPG" />
-    <Resource Include="images\5.JPG" />
-    <Resource Include="images\6.JPG" />
-    <Resource Include="images\7.JPG" />
-    <Resource Include="images\8.JPG" />
-    <Resource Include="images\9.JPG" />
-    <Resource Include="images\icon.ico" />
+    <Content Include="images\1.JPG" />
+    <Content Include="images\10.JPG" />
+    <Content Include="images\2.JPG" />
+    <Content Include="images\3.JPG" />
+    <Content Include="images\4.JPG" />
+    <Content Include="images\5.JPG" />
+    <Content Include="images\6.JPG" />
+    <Content Include="images\7.JPG" />
+    <Content Include="images\8.JPG" />
+    <Content Include="images\9.JPG" />
+    <Content Include="images\icon.ico" />
     <Resource Include="images\icon.jpg" />
-    <Resource Include="images\icon.png" />
-    <Resource Include="images\picture.png" />
+    <Content Include="images\icon.png" />
+    <Content Include="images\picture.png" />
     <Content Include="db\DemoToys.sql" />
     <Content Include="Model1.Context.tt">
       <Generator>TextTemplatingFileGenerator</Generator>
