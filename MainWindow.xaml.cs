@@ -71,19 +71,29 @@ namespace UP02._01
 
         private void BackBtn_Click(object sender, RoutedEventArgs e)
         {
-            Page currentPage = MainFrame.Content as Page;
-            if (currentPage.GetType() != typeof(EditOrderPage))
+            if (flag)
             {
+                flag = false;
+                return;
+            }
+            Page currentPage = MainFrame.Content as Page;
+            if (currentPage.GetType() == typeof(EditOrderPage))
+            {
+                flag = true;
                 MainFrame.NavigationService.Navigate(new OrderPage());
                 return;
             }
-            if (currentPage.GetType() != typeof(EditProductPage))
+            if (currentPage.GetType() == typeof(EditProductPage))
             {
+                flag = true;
                 MainFrame.NavigationService.Navigate(new ProductPage());
+                
                 return;
             }
             if (MainFrame.NavigationService.CanGoBack)
-            MainFrame.NavigationService.GoBack();
+            {
+                MainFrame.NavigationService.GoBack();
+            }
         }
 
         private void OrderBtn_Click(object sender, RoutedEventArgs e)
