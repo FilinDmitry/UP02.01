@@ -61,6 +61,7 @@ namespace UP02._01
             if (OrdDate.SelectedDate > DostDate.SelectedDate)
             {
                 MBHelper.ShowWarning("Доставка не может быть раньше заказа");
+                return;
             }
             order.CodeForTaking = "";
             order.PickUpPoint = PVZ.SelectedItem as PickUpPoint;
