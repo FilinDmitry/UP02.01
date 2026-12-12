@@ -20,6 +20,7 @@ namespace UP02._01
     /// </summary>
     public partial class MainWindow : Window
     {
+        private bool flag = false;
         public bool isAuth { get; set; } = false;
         public MainWindow()
         {
@@ -41,6 +42,7 @@ namespace UP02._01
         {
             Page currentPage = MainFrame.Content as Page;
             OrderBtn.Visibility = Visibility.Collapsed;
+            
             if (currentPage.GetType() != typeof(AuthPage))
             {
                 NavPan.Visibility = Visibility.Visible;
@@ -69,6 +71,17 @@ namespace UP02._01
 
         private void BackBtn_Click(object sender, RoutedEventArgs e)
         {
+            Page currentPage = MainFrame.Content as Page;
+            if (currentPage.GetType() != typeof(EditOrderPage))
+            {
+                MainFrame.NavigationService.Navigate(new OrderPage());
+                return;
+            }
+            if (currentPage.GetType() != typeof(EditProductPage))
+            {
+                MainFrame.NavigationService.Navigate(new ProductPage());
+                return;
+            }
             if (MainFrame.NavigationService.CanGoBack)
             MainFrame.NavigationService.GoBack();
         }
