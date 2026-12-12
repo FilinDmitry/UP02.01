@@ -12,6 +12,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.IO;
+using System.Drawing;
 
 namespace UP02._01
 {
@@ -61,24 +62,32 @@ namespace UP02._01
                 {
                     if (prod.ImageUrl != null)
                     {
-                        try
+                        using (var image = new Bitmap(dlg.FileName))
                         {
-                            File.Delete(Path.Combine(Environment.CurrentDirectory + "\\images", prod.ImageUrl));
+                            int width = image.Width;
+                            int height = image.Height;
+                            if (width > 300 && height > 200)
+                            {
+                                MBHelper.ShowWarning("Изображение имеет слишком большой размер, укажите другое изображение");
+                                return;
+                            }
                         }
-                        catch
-                        { 
-                        
+                        string old = prod.ImageUrl;
+                        string name = dlg.FileName;
+                        string folder = Path.Combine(Environment.CurrentDirectory + "\\images", Path.GetFileName(name));
+                        if (prod != null)
+                        {
+
+                            prod.ImageUrl = Path.GetFileName(name);
+                            Core.context.SaveChanges();
+
                         }
-                    }
-                    string name = dlg.FileName;
-                    string folder = Path.Combine(Environment.CurrentDirectory + "\\images", Path.GetFileName(name));
-                    File.Copy(dlg.FileName, folder, true);
-                    if (prod != null)
-                    {
-                        prod.ImageUrl = Path.GetFileName(name);
-                        Core.context.SaveChanges();
+                        File.Delete(Path.Combine(Environment.CurrentDirectory + "\\images", old));
+
+                        File.Copy(dlg.FileName, folder, true);
                         NavigationService.Navigate(new EditProductPage(prod));
                     }
+                    
                 }
                 
             }
