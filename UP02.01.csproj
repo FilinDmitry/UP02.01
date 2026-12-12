@@ -190,6 +190,7 @@
     <None Include="docs\21 ТестовыеСценарииФилин.pdf" />
     <None Include="docs\21ДиаграммаПрецедентовФилин.drawio" />
     <None Include="docs\21ДиаграммаПрецедентовФилин.pdf" />
+    <None Include="docs\ERToys.pdf" />
     <None Include="docs\Алгоритм разработки приложения.pdf" />
     <EntityDeploy Include="Model1.edmx">
       <Generator>EntityModelCodeGenerator</Generator>
