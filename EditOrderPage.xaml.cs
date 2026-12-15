@@ -12,6 +12,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using System.Xml.Linq;
 
 namespace UP02._01
 {
@@ -21,6 +22,7 @@ namespace UP02._01
     public partial class EditOrderPage : Page
     {
         Order order = new Order();
+        bool isNew = false;
         public EditOrderPage(Order zsk)
         {
 
@@ -29,6 +31,8 @@ namespace UP02._01
             InitializeComponent();
             if (zsk != null)
             {
+                isNew = true;
+                Name.IsEnabled = true;
                 Del.Visibility = Visibility.Visible;
                 order = zsk;
             }
@@ -73,6 +77,23 @@ namespace UP02._01
             {
                 if (order.ID == 0)
                 {
+                    try
+                    {
+                        List<string> articleLst = Name.Text.Replace(" ", string.Empty).Split(' ').ToList();
+                        if (articleLst.Count() % 2 == 1)
+                        {
+                            MessageBox.Show("Введен некоректный артикул заказа");
+                        }
+                        for (int i = 0; i < articleLst.Count(); i+=2)
+                        {
+                            string TovarArticle = articleLst[i];
+                            int amount = int.Parse(articleLst[i + 1]);
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        //MessageBox.Show("Ошибка добавления артикула");
+                    }
                     Core.context.Order.Add(order);
                     
                 }

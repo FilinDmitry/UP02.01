@@ -54,28 +54,18 @@
                             </Style>
                         </Grid.Style>
 
-                        <!--<Button Click="Button_ClickLB" Grid.Row="1" Grid.ColumnSpan="3" Content="Редактировать">
-                            <Button.Style>
-                                <Style TargetType="Button">
-                                    <Setter Property="FontFamily" Value="Calibri"></Setter>
-                                    <Setter Property="Background" Value="{StaticResource AcsendClr}"></Setter>
-                                    <Setter Property="Visibility" Value="Collapsed"></Setter>
-                                    <Style.Triggers>
-                                        <DataTrigger Binding="{Binding Source={x:Static local:UserInfo.curUser}, Path=RoleID}" Value="1">
-                                            <Setter Property="Visibility" Value="Visible"></Setter>
-                                        </DataTrigger>
-                                    </Style.Triggers>
-                                </Style>
-                            </Button.Style>
-                        </Button>-->
-                        <StackPanel Grid.Column="0">
-                            <TextBlock FontWeight="Bold" Grid.Row="0" Grid.Column="1" Text="{Binding Article}" TextTrimming="CharacterEllipsis"></TextBlock>
+                        <Border Grid.Column="0" Margin="2" BorderThickness="1" BorderBrush="Black">
+                            <StackPanel >
+                                <TextBlock FontWeight="Bold" Grid.Row="0" Grid.Column="1" Text="{Binding Article, StringFormat=Артикул: {0}}" TextTrimming="CharacterEllipsis"></TextBlock>
 
-                            <TextBlock TextWrapping="Wrap" Text="{Binding Status.Name}"></TextBlock>
-                            <TextBlock Text="{Binding PickUpPoint.Adress}"></TextBlock>
-                            <TextBlock Text="{Binding OrderDate, StringFormat='d'}"></TextBlock>
-                        </StackPanel>
-                        <TextBlock FontSize="18" Grid.Column="2" HorizontalAlignment="Center" VerticalAlignment="Center" Text="{Binding DeliveryDate, StringFormat='d'}"></TextBlock>
+                                <TextBlock TextWrapping="Wrap" Text="{Binding Status.Name, StringFormat=Статус: {0}}"></TextBlock>
+                                <TextBlock Text="{Binding PickUpPoint.Adress, StringFormat=Адрес пунтка выдачи: {0}}"></TextBlock>
+                                <TextBlock Text="{Binding OrderDate, StringFormat='Дата заказа {0:d}'}"></TextBlock>
+                            </StackPanel>
+                        </Border>
+                        <Border Grid.Column="2" Margin="2" BorderThickness="1" BorderBrush="Black">
+                            <TextBlock FontSize="18" Grid.Column="2" HorizontalAlignment="Center" VerticalAlignment="Center" Text="{Binding DeliveryDate, StringFormat='d'}"></TextBlock>
+                        </Border>
                     </Grid>
                 </DataTemplate>
             </ListBox.ItemTemplate>

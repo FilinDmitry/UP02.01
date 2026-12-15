@@ -16,16 +16,29 @@ namespace UP02._01
         {
             get
             {
-                if (ImageConverter == null)
+                try
                 {
-                    return null;
+                    if (ImageConverter == null)
+                    {
+                        return null;
+                    }
+                    BitmapImage bmp = new BitmapImage();
+                    bmp.BeginInit();
+                    bmp.CacheOption = BitmapCacheOption.OnLoad;
+                    bmp.UriSource = new Uri(ImageConverter, UriKind.Absolute);
+                    bmp.EndInit();
+                    return bmp;
                 }
-                BitmapImage bmp = new BitmapImage();
-                bmp.BeginInit();
-                bmp.CacheOption = BitmapCacheOption.OnLoad;
-                bmp.UriSource = new Uri(ImageConverter, UriKind.Absolute);
-                bmp.EndInit();
-                return bmp;
+                catch
+                {
+
+                    BitmapImage bmp = new BitmapImage();
+                    bmp.BeginInit();
+                    bmp.CacheOption = BitmapCacheOption.OnLoad;
+                    bmp.UriSource = new Uri($"{Environment.CurrentDirectory}/images/picture.png", UriKind.Absolute);
+                    bmp.EndInit();
+                    return bmp;
+                }
             }
         }
         public bool isDiscount => Discount > 0;
