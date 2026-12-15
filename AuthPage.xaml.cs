@@ -32,7 +32,7 @@ namespace UP02._01
 
         private void Button_Click_1(object sender, RoutedEventArgs e)
         {
-            User u = Core.context.User.FirstOrDefault(us => us.Login == Login.Text && us.Password == Passwrod.Text);
+            User u = Core.context.User.FirstOrDefault(us => us.Login == Login.Text && us.Password == Passwrod.Password);
             if (u != null)
             {
                 UserInfo.curUser = u;

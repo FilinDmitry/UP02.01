@@ -18,11 +18,11 @@
             </Grid.RowDefinitions>
             <StackPanel Grid.Row="1" VerticalAlignment="Top" Orientation="Horizontal">
                 <TextBlock Text="Логин"></TextBlock>
-                <TextBox Text="94d5ous@gmail.com" Name="Login" Width="500"></TextBox>
+                <TextBox Name="Login" Width="500"></TextBox>
             </StackPanel>
             <StackPanel Grid.Row="1" VerticalAlignment="Center"  Orientation="Horizontal">
                 <TextBlock Text="Пароль"></TextBlock>
-                <TextBox Text="uzWC67"  Width="500" Name="Passwrod"></TextBox>
+                <PasswordBox Width="500" Name="Passwrod"></PasswordBox>
             </StackPanel>
             
             <Button Grid.Row="3" Content="На страницу товаров" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0, 0, 100, 0" Click="Button_Click"></Button>
