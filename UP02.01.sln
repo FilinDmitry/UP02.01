@@ -7,6 +7,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UP02.01", "UP02.01.csproj",
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WSUniversalLib", "..\WSUniversalLib\WSUniversalLib.csproj", "{269A8794-1656-409D-8A7B-416C1D37C2ED}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TestDLL", "..\TestDLL\TestDLL.csproj", "{3F4B8525-2483-4819-888B-012A2AD89D5D}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -21,6 +23,10 @@ Global
 		{269A8794-1656-409D-8A7B-416C1D37C2ED}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{269A8794-1656-409D-8A7B-416C1D37C2ED}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{269A8794-1656-409D-8A7B-416C1D37C2ED}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3F4B8525-2483-4819-888B-012A2AD89D5D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3F4B8525-2483-4819-888B-012A2AD89D5D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3F4B8525-2483-4819-888B-012A2AD89D5D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3F4B8525-2483-4819-888B-012A2AD89D5D}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
