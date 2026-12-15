@@ -99,5 +99,17 @@ namespace UP02._01
                 NavigationService.Navigate(new EditProductPage(tovar));
             }
         }
+
+        private void MainLV_MouseDoubleClick(object sender, MouseButtonEventArgs e)
+        {
+            if (UserInfo.curUser.RoleID == 1)
+            {
+                Product tovar = MainLV.SelectedItem as Product;
+                if (tovar != null)
+                {
+                    NavigationService.Navigate(new EditProductPage(tovar));
+                }
+            }
+        }
     }
 }

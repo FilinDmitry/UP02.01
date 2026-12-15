@@ -1,9 +1,11 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
-VisualStudioVersion = 17.14.37906.3 d17.14
+VisualStudioVersion = 17.14.37906.3
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UP02.01", "UP02.01.csproj", "{9825B76B-427C-4ABA-962D-0929E87D1AFD}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WSUniversalLib", "..\WSUniversalLib\WSUniversalLib.csproj", "{269A8794-1656-409D-8A7B-416C1D37C2ED}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -15,6 +17,10 @@ Global
 		{9825B76B-427C-4ABA-962D-0929E87D1AFD}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{9825B76B-427C-4ABA-962D-0929E87D1AFD}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{9825B76B-427C-4ABA-962D-0929E87D1AFD}.Release|Any CPU.Build.0 = Release|Any CPU
+		{269A8794-1656-409D-8A7B-416C1D37C2ED}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{269A8794-1656-409D-8A7B-416C1D37C2ED}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{269A8794-1656-409D-8A7B-416C1D37C2ED}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{269A8794-1656-409D-8A7B-416C1D37C2ED}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

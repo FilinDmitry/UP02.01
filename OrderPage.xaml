@@ -27,7 +27,7 @@
                 </Style>
             </Button.Style>
         </Button>
-        <ListBox Grid.Row="1" ScrollViewer.HorizontalScrollBarVisibility="Disabled" Name="MainLV" d:ItemsSource="{d:SampleData ItemCount=5}" HorizontalContentAlignment="Stretch">
+        <ListBox MouseDoubleClick="MainLV_MouseDoubleClick" Grid.Row="1" ScrollViewer.HorizontalScrollBarVisibility="Disabled" Name="MainLV" d:ItemsSource="{d:SampleData ItemCount=5}" HorizontalContentAlignment="Stretch">
             <ListBox.ItemTemplate>
                 <DataTemplate>
                     <Grid>
@@ -54,7 +54,7 @@
                             </Style>
                         </Grid.Style>
 
-                        <Button Click="Button_ClickLB" Grid.Row="1" Grid.ColumnSpan="3" Content="Редактировать">
+                        <!--<Button Click="Button_ClickLB" Grid.Row="1" Grid.ColumnSpan="3" Content="Редактировать">
                             <Button.Style>
                                 <Style TargetType="Button">
                                     <Setter Property="FontFamily" Value="Calibri"></Setter>
@@ -67,7 +67,7 @@
                                     </Style.Triggers>
                                 </Style>
                             </Button.Style>
-                        </Button>
+                        </Button>-->
                         <StackPanel Grid.Column="0">
                             <TextBlock FontWeight="Bold" Grid.Row="0" Grid.Column="1" Text="{Binding Article}" TextTrimming="CharacterEllipsis"></TextBlock>
 

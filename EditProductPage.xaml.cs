@@ -67,7 +67,7 @@ namespace UP02._01
                             if (width > 300 && height > 200)
                             {
                                 MBHelper.ShowWarning("Изображение имеет слишком большой размер, укажите другое изображение");
-                                //return;
+                                return;
                             }
                         }
                         string old = prod.ImageUrl;

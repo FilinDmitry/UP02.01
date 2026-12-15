@@ -56,7 +56,7 @@
                 </Button.Style>
             </Button>
         </StackPanel>
-        <ListBox Grid.Row="1" ScrollViewer.HorizontalScrollBarVisibility="Disabled" Name="MainLV" d:ItemsSource="{d:SampleData ItemCount=5}" HorizontalContentAlignment="Stretch">
+        <ListBox MouseDoubleClick="MainLV_MouseDoubleClick" Grid.Row="1" ScrollViewer.HorizontalScrollBarVisibility="Disabled" Name="MainLV" d:ItemsSource="{d:SampleData ItemCount=5}" HorizontalContentAlignment="Stretch">
             <ListBox.ItemTemplate>
                 <DataTemplate>
                     <Grid>
@@ -84,7 +84,7 @@
                             </Style>
                         </Grid.Style>
 
-                        <Button Click="Button_ClickLB" Grid.Row="1" Grid.ColumnSpan="3" Content="Редактировать">
+                        <!--<Button Click="Button_ClickLB" Grid.Row="1" Grid.ColumnSpan="3" Content="Редактировать">
                             <Button.Style>
                                 <Style TargetType="Button">
                                     <Setter Property="FontFamily" Value="Calibri"></Setter>
@@ -97,7 +97,7 @@
                                     </Style.Triggers>
                                 </Style>
                             </Button.Style>
-                        </Button>
+                        </Button>-->
                         <Image Source="{Binding ImageConverterBitmap}" Width="250" Height="150" Stretch="Uniform"></Image>
                         <StackPanel Grid.Column="1">
                         <TextBlock FontWeight="Bold" Grid.Row="0" Grid.Column="1" Text="{Binding info}" TextTrimming="CharacterEllipsis"></TextBlock>

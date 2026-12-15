@@ -40,5 +40,17 @@ namespace UP02._01
         {
             NavigationService.Navigate(new EditOrderPage(null));
         }
+
+        private void MainLV_MouseDoubleClick(object sender, MouseButtonEventArgs e)
+        {
+            if (UserInfo.curUser.RoleID == 1)
+            {
+                Order tovar = MainLV.SelectedItem as Order;
+                if (tovar != null)
+                {
+                    NavigationService.Navigate(new EditOrderPage(tovar));
+                }
+            }
+        }
     }
 }
